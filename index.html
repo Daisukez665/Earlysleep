@@ -67,13 +67,18 @@ details{margin-top:18px;border-top:1.5px solid var(--line);padding-top:6px}summa
 #rank{list-style:none;padding:0;margin:18px 0 0}#rank li{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:4px 10px;align-items:center;padding:14px 0;border-top:1px solid var(--line)}
 #rank .n{font:32px "ZCOOL KuaiLe",sans-serif;color:var(--soft)}#rank li:first-child .n,#rank li:first-child .pt{color:var(--moon)}#rank .nm{font-size:19px;font-weight:600}#rank .pt{font-size:28px;font-weight:700}#rank .pt small{font-size:14px;font-weight:400}
 #rank .d{grid-column:2/4;font-size:14px;color:var(--soft)}
-#wall .scroll{overflow-x:auto;margin-top:14px}#wall table{border-collapse:collapse}#wall th{font-weight:400;font-size:13px;color:var(--soft);padding:2px}#wall .name{position:sticky;left:0;background:var(--bg);text-align:left;font-size:15px;color:var(--ink);width:84px;min-width:84px;max-width:84px;overflow-wrap:anywhere;z-index:1}
+#wall{background:rgb(6 13 39/.6)}#wall .scroll{overflow-x:auto;margin-top:14px}#wall table{border-collapse:collapse}#wall th{font-weight:400;font-size:13px;color:var(--soft);padding:2px}#wall .name{position:sticky;left:0;background:var(--bg);text-align:left;font-size:15px;color:var(--ink);width:84px;min-width:84px;max-width:84px;overflow-wrap:anywhere;z-index:1}
 #wall td{padding:2px}#wall td button{width:44px;height:44px;padding:0;border-radius:10px;border:1.5px dashed var(--line);font:22px "ZCOOL KuaiLe",sans-serif}#wall .ok{background:var(--moon);color:var(--dark);border:0}#wall .mid{background:var(--soft);color:var(--dark);border:0}#wall .no{background:var(--dog);color:#2a0d05;border:0}
 </style>
 <section id="board"><div class="row between"><h2>排行榜</h2><div class="row seg" id="seg"></div></div><ol id="rank"></ol></section>
-<style>#honour{background:var(--panel)}#medals{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;margin-top:16px}#medals>div{background:var(--deep);border-radius:16px;padding:14px 12px;text-align:center;font-size:14px}#medals svg{width:64px;display:block;margin:0 auto 8px}#medals b{display:block;font-size:16px}#medals .off svg{filter:grayscale(1);opacity:.35}#medals .who{color:var(--moon);margin-top:4px;overflow-wrap:anywhere}#medals .off .who{color:var(--soft)}
+<style>#medals{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;margin-top:16px}#medals>div{background:var(--deep);border-radius:16px;padding:14px 12px;text-align:center;font-size:14px}#medals svg{width:64px;display:block;margin:0 auto 8px}#medals b{display:block;font-size:16px}#medals .off svg{filter:grayscale(1);opacity:.35}#medals .who{color:var(--moon);margin-top:4px;overflow-wrap:anywhere}#medals .off .who{color:var(--soft)}
 #ladder{list-style:none;padding:0;margin:14px 0 0;display:flex;flex-wrap:wrap;gap:8px}#ladder li{border:1.5px solid var(--line);border-radius:18px;padding:5px 12px;font-size:14px}#ladder li.on{background:var(--moon);border-color:var(--moon);color:var(--dark)}#rank .ti{font-size:13px;font-weight:400;border:1px solid var(--moon);color:var(--moon);border-radius:10px;padding:1px 8px;margin-left:8px;white-space:nowrap}#rank .bs{grid-column:2/4;display:flex;flex-wrap:wrap;gap:4px}#rank .bs svg{width:30px}@media(max-width:560px){#medals{grid-template-columns:repeat(2,minmax(0,1fr))}}</style>
-<section id="honour"><h2>称号和徽章</h2><p id="myTitle"></p><ul id="ladder"></ul><div id="medals"></div></section>
+<style>#trend{background:var(--panel)}#vseg{margin-top:14px}#vseg button{padding:8px 14px}#vseg button[aria-pressed=true]{background:var(--ink);color:var(--deep)}#vnav{margin-top:14px}#vnav strong{min-width:0;flex:1;font-size:15px}#vstat{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:14px 0}#vstat div{font-size:13px;color:var(--soft)}#vstat b{display:block;font-size:21px;color:var(--ink);line-height:1.25}#vbox{background:var(--deep);border-radius:16px;padding:10px 6px 6px}#vsvg{display:block;width:100%;height:320px}#vsvg text{font-size:12px;fill:var(--soft)}#vsvg .hit{cursor:pointer}#vtip{min-height:26px}@media(max-width:560px){#vstat{grid-template-columns:repeat(2,minmax(0,1fr))}#vseg{gap:6px}#vseg button{padding:8px 11px}}</style>
+<section id="trend"><h2>睡眠视图</h2><div class="chips" id="vwho"></div><div class="row" id="vseg"></div>
+<div class="row nav" id="vnav"><button id="vprev" aria-label="更早一段">‹</button><strong id="vname"></strong><button id="vnext" aria-label="更近一段">›</button></div>
+<div id="vstat"></div><div id="vbox"><svg id="vsvg" role="img" aria-label="入睡和起床时间图"></svg></div><p id="vtip" role="status"></p><p class="soft" id="vnote"></p><div id="exp" hidden><button type="button" id="export">导出我的记录</button><p id="expMsg" role="status"></p></div></section>
+<section id="honour"><h2>称号和徽章</h2><p id="myTitle"></p><ul id="ladder"></ul><div id="medals"></div>
+<div id="card" style="margin-top:18px" hidden><button type="button" id="mk" class="main">生成我的徽章图片</button><p id="mkMsg" role="status"></p><div id="out2" hidden><img id="mkImg" alt="我的徽章图片" style="display:block;width:100%;max-width:420px;border-radius:16px;margin:10px 0"><a id="mkDl" download="我的睡眠徽章.png" style="display:inline-block;color:var(--moon);padding:10px 0">下载图片</a><p class="soft">手机上长按图片也可以保存。</p></div></div></section>
 <section id="wall"><div class="row between"><h2>印章墙</h2><div class="row"><button id="older">更早 14 晚</button><button id="newer">更近 14 晚</button></div></div><p class="soft" id="gridTip">点格子可以查看，点自己的格子可以修改。</p><div class="scroll" id="grid"></div></section>
 
 <style>#rules{background:var(--panel)}#rules .f{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:14px 0}#tiers{max-width:520px}#tiers b{font-size:22px}#tiers li:nth-last-child(-n+3) b{color:var(--dog)}#mem,#tiers{list-style:none;padding:0}#mem li,#tiers li{display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--line);padding:6px 0}</style>
@@ -159,12 +164,59 @@ function honour(id){
   const n=L.filter(good).length,i=TITLES.filter(t=>n>=t[0]).length-1;return{n,i,title:TITLES[i][1],next:TITLES[i+1],medals:MEDALS.filter(m=>m[3](L))};
 }
 function drawHonour(){
+  $('card').hidden=$('exp').hidden=!me;if(!me)$('expMsg').textContent='';if(!me)$('out2').hidden=true;
   const H=active().map(p=>({p,h:honour(p.id)})),mine=H.find(x=>x.p.id===me?.id)?.h;
   $('myTitle').textContent=mine?`你的称号是“${mine.title}”，累计 ${mine.n} 晚没熬夜。${mine.next?`再有 ${mine.next[0]-mine.n} 晚，升为“${mine.next[1]}”。`:'已经是最高称号。'}`:'称号按累计没熬夜的晚数升级，只看 0:30 及以前睡着的晚上。';
   $('ladder').innerHTML=TITLES.map((t,i)=>`<li class="${mine?.i===i?'on':''}">${t[1]}，${t[0]} 晚</li>`).join('');
   $('medals').innerHTML=MEDALS.map(m=>{const g=H.filter(x=>x.h.medals.includes(m));return`<div class="${g.length?'':'off'}">${medalSvg(m)}<b>${m[0]}</b>${m[1]}<div class="who">${g.map(x=>esc(x.p.name)).join('、')||'还没人拿到'}</div></div>`}).join('');
 }
-function draw(){drawNight();drawWho();drawRank();drawHonour();drawGrid();drawRules()}
+// 睡眠视图：周、月、三个月按天画，半年按周平均，一年按月平均
+const VR={w:['周',7],m:['月',30],q:['三个月',91],h:['半年',182],y:['一年',365]};
+let vp='',vr='w',vo=0,vb=[];
+const md=d=>`${+d.slice(5,7)}/${+d.slice(8)}`,ym=(d,n)=>{const x=new Date(+d.slice(0,4),+d.slice(5,7)-1+n,1,12);return iso(x)};
+function buckets(id,rg,off){
+  const now=curNight(tzOf(id)),n=VR[rg][1],out=[];
+  if(rg==='y'){for(let i=11;i>=0;i--){const a=ym(now,-i-12*off);out.push({a,b:shift(ym(a,1),-1),x:`${+a.slice(5,7)}月`})}}
+  else{const st=rg==='h'?7:1,end=shift(now,-n*off);for(let i=n/st-1;i>=0;i--){const b=shift(end,-i*st),a=shift(b,1-st);out.push({a,b,x:rg==='w'?'周'+'日一二三四五六'[parse(b).getDay()]:''})}}
+  const mine=[...logs.values()].filter(l=>l.p===id&&l.sleep),mean=v=>v.length?v.reduce((p,q)=>p+q)/v.length:null;
+  for(const k of out){const c=mine.filter(l=>l.date>=k.a&&l.date<=k.b).map(calc),wk=c.filter(z=>z.w!==null);k.c=c;k.n=c.length;k.s=mean(c.map(z=>z.s));k.w=mean(wk.map(z=>z.w));k.len=mean(wk.map(z=>z.len))}
+  return out;
+}
+function sum(b){const c=b.flatMap(k=>k.c),wk=c.filter(z=>z.w!==null),m=(v,k)=>v.length?v.reduce((p,q)=>p+q[k],0)/v.length:null;return{n:c.length,ok:c.filter(z=>!z.dog).length,s:m(c,'s'),w:m(wk,'w'),len:m(wk,'len')}}
+function drawTrend(){
+  const ps=active();if(!ps.some(p=>p.id===vp)){vp=ps.some(p=>p.id===me?.id)?me.id:ps[0]?.id||'';vo=0}
+  $('vwho').innerHTML=ps.map(p=>`<button type="button" data-v="${esc(p.id)}" aria-pressed="${p.id===vp}">${esc(p.name)}</button>`).join('');
+  $('vseg').innerHTML=Object.entries(VR).map(([k,v])=>`<button type="button" data-vr="${k}" aria-pressed="${vr===k}">${v[0]}</button>`).join('');
+  vb=vp?buckets(vp,vr,vo):[];$('vtip').textContent='';
+  if(!vp){$('vname').textContent='';$('vstat').innerHTML='';$('vnote').textContent='有人加入后，这里会画出作息变化。';$('vsvg').innerHTML='';$('vprev').disabled=$('vnext').disabled=true;return}
+  const a=vb[0].a,b=vb[vb.length-1].b,t=sum(vb),p=sum(buckets(vp,vr,vo+1)),d=t.s!==null&&p.s!==null?Math.round(t.s-p.s):null,y=x=>vr==='y'||a.slice(0,4)!==b.slice(0,4)?x.slice(0,4)+'/'+md(x):md(x);
+  $('vname').textContent=vr==='y'?`${a.slice(0,4)}年${+a.slice(5,7)}月 到 ${b.slice(0,4)}年${+b.slice(5,7)}月`:`${y(a)} 到 ${y(b)}`;
+  $('vnext').disabled=!vo;$('vprev').disabled=![...logs.values()].some(l=>l.p===vp&&l.sleep&&l.date<a);
+  $('vstat').innerHTML=[[t.s===null?'无':clock(t.s),'平均入睡'],[t.w===null?'无':clock(t.w),'平均起床'],[t.len===null?'无':dur(t.len),'平均时长'],[`${t.ok}/${t.n} 晚`,'没熬夜']].map(([v,k])=>`<div><b>${v}</b>${k}</div>`).join('');
+  $('vnote').textContent=(d===null?'':d===0?'平均入睡时间和上一段一样。':`平均入睡比上一段${d<0?'早':'晚'} ${Math.abs(d)>=60?dur(Math.abs(d)):Math.abs(d)+' 分钟'}。`)+(vr==='h'?'每条是一周的平均。':vr==='y'?'每条是一个月的平均。':'每条是一晚。')+'从上到下是入睡到起床，横线是 0:30。点一下看具体时间。';
+  drawV();
+}
+function drawV(){
+  const g=$('vsvg'),W=g.clientWidth,H=320;if(!W||!vb.length)return;g.setAttribute('viewBox',`0 0 ${W} ${H}`);
+  const cut=ab(CUT);let lo=600,hi=1200;for(const k of vb){if(k.s!==null){lo=Math.min(lo,k.s);hi=Math.max(hi,k.s+30)}if(k.w!==null)hi=Math.max(hi,k.w)}
+  lo=Math.floor(lo/60)*60;hi=Math.ceil(hi/60)*60;const L=46,T=12,B=26,y=v=>T+(v-lo)/(hi-lo)*(H-T-B),st=(W-L-6)/vb.length,bw=Math.max(1.5,Math.min(30,st*.66));let o='';
+  const step=hi-lo>960?180:120;for(let h=Math.ceil(lo/step)*step;h<=hi;h+=step)o+=`<line x1="${L}" x2="${W-4}" y1="${y(h)}" y2="${y(h)}" stroke="#22305f"/><text x="${L-6}" y="${y(h)+4}" text-anchor="end">${clock(h)}</text>`;
+  let last=-99;vb.forEach((k,i)=>{
+    const cx=L+st*(i+.5);let t=k.x;
+    if(vr==='m')t=(vb.length-1-i)%7===0?md(k.b):'';if(vr==='q'||vr==='h'){const f=vr==='q'?k.a.slice(8)==='01':i&&k.b.slice(5,7)!==vb[i-1].b.slice(5,7);t=f?+k.b.slice(5,7)+'月':''}
+    if(t&&(cx-last>30||vr==='w')&&(vr!=='y'||W>480||i%2===1)){o+=`<text x="${Math.min(cx,W-16)}" y="${H-7}" text-anchor="middle">${t}</text>`;last=cx}
+    if(k.s!==null){const e=k.w===null?k.s+8:k.w;o+=`<rect x="${cx-bw/2}" y="${y(k.s)}" width="${bw}" height="${Math.max(3,y(e)-y(k.s))}" rx="${Math.min(bw/2,6)}" fill="${k.s>cut?'#ff8262':'#ffedae'}"/>`}
+    o+=`<rect class="hit" data-i="${i}" x="${L+st*i}" y="0" width="${st}" height="${H}" fill="transparent"/>`});
+  g.innerHTML=o+`<line x1="${L}" x2="${W-4}" y1="${y(cut)}" y2="${y(cut)}" stroke="#fff" stroke-width="1.5" pointer-events="none"/>`;
+}
+const vro=new ResizeObserver(()=>drawV());vro.observe($('vsvg'));
+$('vwho').onclick=e=>{const b=e.target.closest('[data-v]');if(b){vp=b.dataset.v;vo=0;drawTrend()}};
+$('vseg').onclick=e=>{const b=e.target.closest('[data-vr]');if(b){vr=b.dataset.vr;vo=0;drawTrend()}};
+$('vprev').onclick=()=>{vo++;drawTrend()};$('vnext').onclick=()=>{vo--;drawTrend()};
+const vtip=e=>{const i=e.target.dataset?.i;if(i===undefined)return;const k=vb[i],one=k.a===k.b,d=one?nm(k.a):vr==='y'?`${k.a.slice(0,4)}年${+k.a.slice(5,7)}月`:`${md(k.a)} 到 ${md(k.b)}`;
+  $('vtip').textContent=k.s===null?`${d}：没有记录`:`${d}：${one?'':'平均 '}${clock(k.s)} 入睡${k.w===null?'':`，${clock(k.w)} 起床，睡 ${dur(k.len)}`}${one?'':`，共 ${k.n} 晚`}`};
+$('vsvg').onclick=vtip;$('vsvg').onpointermove=e=>{if(e.pointerType==='mouse')vtip(e)};
+function draw(){drawNight();drawWho();drawRank();drawTrend();drawHonour();drawGrid();drawRules()}
 function drawNight(){
   $('nightName').textContent=nm(night);$('nightName2').textContent=nm(night).replace(/^\d+月/,'');$('next').disabled=night>=lastNight();
   const ps=active();
@@ -180,7 +232,7 @@ function drawNight(){
       if(c.s!==null)bars+=`<i class="zz ${c.dog?'late':''}" style="left:${x(c.s)};width:${c.w!==null?((c.w-c.s)/W*100)+'%':'10px'}"></i>`;
       t=[l.bed&&'躺下 '+l.bed,l.sleep&&'入睡 '+l.sleep,l.wake&&'起床 '+l.wake].filter(Boolean).join('，');
     }
-    return`<div class="sl"><div><b>${esc(p.name)}${c&&c.pt!==null?` ${sg(c.pt)}${c.dog?' 狗':''}`:''} ${away}</b><span class="soft">${esc(t)}</span></div><div class="track">${bars}<i class="cut" style="left:${x(ab(CUT))}"></i></div></div>`}).join('')+'<p class="soft">白线是 0:30，过了就是狗。斜纹是躺下还没睡着的时间。时间都是各自当地的。</p>';
+    return`<div class="sl"><div><b>${esc(p.name)}${c&&c.pt!==null?` ${sg(c.pt)}${c.dog?' 狗':''}`:''} ${away}</b><span class="soft">${esc(t)}</span></div><div class="track">${bars}<i class="cut" style="left:${x(ab(CUT))}"></i></div></div>`}).join('')+'<p class="soft">白线是 0:30，人狗分界线。斜纹是卧床时间。时间以所在地为准。</p>';
 }
 function drawWho(){
   $('login').hidden=!!me;if(!me)$('other').hidden=true;$('gridTip').textContent=me?.admin?'点格子可以查看，点自己的格子可以修改。你是发起人，可以修改所有人的记录。':'点格子可以查看，点自己的格子可以修改。';$('log').hidden=!me;$('hello').hidden=!me;$('season').hidden=!me?.admin;
@@ -245,6 +297,36 @@ $('mood').onclick=e=>{const b=e.target.closest('[data-m]');if(b){mood=mood===+b.
 $('log').oninput=()=>{dirty=true;preview()};
 $('log').onclick=e=>{const k=e.target.dataset?.now;if(k){$(k).value=zoned(tzOf(pid)).t;dirty=true;preview()}};
 $('plus').onclick=()=>{const b=ab($('bed').value);if(b===null){$('calc').textContent='先填躺下时间。';return}$('sleep').value=clock(b+15);dirty=true;preview()};
+// 把自己的徽章画成一张图片
+const pic=svg=>new Promise((ok,no)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=no;i.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg.replace('<svg ','<svg xmlns="http://www.w3.org/2000/svg" '))});
+async function badgeImage(){
+  const h=honour(me.id),M=h.medals,W=1080,cw=300,ch=350,gap=30,mx=60,top=430,rows=Math.ceil(M.length/3),H=top+rows*(ch+gap)+110;
+  const ttl='"ZCOOL KuaiLe","PingFang SC","Noto Sans SC","Microsoft YaHei",sans-serif',txt='"PingFang SC","Noto Sans SC","Microsoft YaHei",sans-serif';
+  try{await Promise.race([document.fonts.load('60px "ZCOOL KuaiLe"',me.name+h.title+'的睡眠徽章早睡比赛'+M.map(m=>m[0]).join('')),new Promise(r=>setTimeout(r,4000))])}catch(e){}
+  const c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d');
+  const g=x.createLinearGradient(0,0,W*.5,H);g.addColorStop(0,'#0a1538');g.addColorStop(.35,'#2a4099');g.addColorStop(1,'#0a1538');x.fillStyle=g;x.fillRect(0,0,W,H);
+  let sd=7;const rnd=()=>(sd=sd*16807%2147483647)/2147483647;x.fillStyle='#fff';for(let i=0;i<H/9;i++){x.globalAlpha=.25+rnd()*.7;x.beginPath();x.arc(rnd()*W,rnd()*H,.8+rnd()*2,0,7);x.fill()}x.globalAlpha=1;
+  const dog=document.querySelector('header svg').cloneNode(true);dog.setAttribute('width',500);dog.setAttribute('height',240);x.drawImage(await pic(dog.outerHTML),W-mx-440,40,440,211);
+  x.fillStyle='#f3f6ff';x.textBaseline='alphabetic';let fs=76;do{x.font=`${fs}px ${ttl}`;fs-=4}while(x.measureText(me.name).width>500&&fs>28);x.fillText(me.name,mx,150);
+  x.font=`52px ${ttl}`;x.fillText('的睡眠徽章',mx,225);
+  x.font=`34px ${txt}`;const pw=x.measureText(h.title).width+48;x.fillStyle='#ffedae';x.beginPath();x.roundRect(mx,290,pw,62,31);x.fill();x.fillStyle='#0a1538';x.fillText(h.title,mx+24,333);
+  x.fillStyle='#b6c3ec';x.font=`30px ${txt}`;x.fillText(`累计 ${h.n} 晚没熬夜，拿到 ${M.length} 枚徽章`,mx+pw+26,332);
+  const wrap=(t,max)=>{const o=[''];for(const w of t.match(/[\d:]+|[^\d:]/g)){const l=o.length-1;if(x.measureText(o[l]+w).width>max&&!/[，。、]/.test(w))o.push(w.trim());else o[l]+=w}return o};
+  for(let i=0;i<M.length;i++){const m=M[i],row=i/3|0,inRow=Math.min(3,M.length-row*3),x0=(W-inRow*cw-(inRow-1)*gap)/2+(i%3)*(cw+gap),y0=top+row*(ch+gap),cx=x0+cw/2;
+    x.fillStyle='rgba(6,13,39,.78)';x.beginPath();x.roundRect(x0,y0,cw,ch,28);x.fill();
+    x.drawImage(await pic(medalSvg(m).replace('<svg ','<svg width="320" height="320" ')),cx-75,y0+26,150,150);
+    x.textAlign='center';x.fillStyle='#f3f6ff';x.font=`38px ${ttl}`;x.fillText(m[0],cx,y0+228);x.fillStyle='#b6c3ec';x.font=`25px ${txt}`;wrap(m[1],cw-44).forEach((l,j)=>x.fillText(l,cx,y0+268+j*33));x.textAlign='left'}
+  x.fillStyle='#b6c3ec';x.font=`28px ${txt}`;x.textAlign='center';x.fillText(`早睡比赛，熬夜是狗  ${zoned(myTz).date.replace(/-/g,'.')}`,W/2,H-50);
+  return new Promise(r=>c.toBlob(r,'image/png'));
+}
+let mkUrl='';
+$('mk').onclick=async()=>{
+  if(!me)return;if(!honour(me.id).medals.length){$('mkMsg').textContent='还没有徽章。录入第一晚就能拿到“第一颗星”。';return}
+  $('mk').disabled=true;$('mkMsg').textContent='正在生成…';
+  try{const b=await badgeImage();if(!b)throw 0;if(mkUrl)URL.revokeObjectURL(mkUrl);mkUrl=URL.createObjectURL(b);$('mkImg').src=$('mkDl').href=mkUrl;$('out2').hidden=false;$('mkMsg').textContent=''}
+  catch(e){$('mkMsg').textContent='没有生成成功，请换个浏览器再试。'}
+  $('mk').disabled=false;
+};
 async function guard(fn){if(busy)return;busy=true;$('save').disabled=true;try{await fn()}catch(x){$('calc').textContent=x.message}busy=false;$('save').disabled=false}
 $('log').onsubmit=e=>{e.preventDefault();const l=form(),er=night>curNight(tzOf(pid))?'当地还没到这一晚，不能录入。':check(l);if(er){$('calc').textContent=er;return}
   guard(async()=>{const k=key(pid,night);const h0=honour(pid);await act({a:'save',p:pid,log:l});const h1=honour(pid),got=h1.medals.filter(m=>!h0.medals.includes(m)).map(m=>m[0]);if(k===key(pid,night)){dirty=false;$('calc').textContent=l.sleep?`已保存，这晚 ${sg(calc(l).pt)} 分。${got.length?`获得徽章：${got.join('、')}。`:''}${h1.i>h0.i?`升为“${h1.title}”！`:''}`:'已保存，早上记得补入睡和起床。'}})};
@@ -252,6 +334,15 @@ $('del').onclick=()=>guard(async()=>{const l=logs.get(key(pid,night)),p=pid;if(!
 $('undo').onclick=()=>guard(async()=>{if(!undo)return;const{p,l}=undo;await act({a:'save',p,log:l});undo=null;$('undo').hidden=true;fill(l);$('calc').textContent='已恢复。'});
 $('mem').onclick=async e=>{const b=e.target.closest('[data-g]');if(!b)return;const p=players.find(x=>x.id===b.dataset.g),r=b.dataset.x==='reset';b.disabled=true;
   try{await act(r?{a:'reset',p:p.id}:{a:'gone',p:p.id,gone:!p.gone});$('cfgMsg').textContent=r?`已清除 ${p.name} 的密码。TA 下次进入时填的四位数就是新密码。`:p.gone?`已恢复 ${p.name}。`:`已移出 ${p.name}，记录还保留着。`}catch(x){b.disabled=false;$('cfgMsg').textContent=x.message}};
+$('export').onclick=async()=>{
+  if(!me)return;try{await api()}catch(x){$('expMsg').textContent=x.message;return}if(!me)return;
+  // 开头是 = + - @ 的文字前加单引号，避免被 Excel 当成公式
+  const q=v=>{v=String(v??'');if(/^[=+\-@]/.test(v)&&!/^-?\d+$/.test(v))v="'"+v;return/[",\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v};
+  const L=[...logs.values()].filter(l=>l.p===me.id).sort((a,b)=>a.date<b.date?-1:1);
+  const csv=[['日期','躺下','入睡','起床','夜醒分钟','睡眠分钟','得分','精神','备注'],...L.map(l=>{const c=calc(l);return[l.date,l.bed,l.sleep,l.wake,l.awake||'',c.len??'',c.pt??'',MOOD[l.mood-1]||'',l.note]})].map(x=>x.map(q).join(',')).join('\r\n');
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+csv],{type:'text/csv;charset=utf-8'}));a.download=`我的睡眠记录_${zoned(myTz).date}.csv`;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),60000);
+  $('expMsg').textContent=`已导出 ${L.length} 晚的记录，可以用 Excel 打开。日期指当晚，早上起床算前一天。`;
+};
 $('cfg').onsubmit=async e=>{e.preventDefault();try{await act({a:'config',start:$('cStart').value,end:$('cEnd').value});$('cfgMsg').textContent='日期已保存。'}catch(x){$('cfgMsg').textContent=x.message}};
 
 $('copy').onclick=async()=>{
