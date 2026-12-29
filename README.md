@@ -1,6 +1,6 @@
 # 早睡比赛
 
-早睡比赛网页。每人每晚记录躺下、入睡和起床时间，自动计分、排名，并发放称号和徽章。
+朋友之间的早睡比赛网页。每人每晚记录躺下、入睡和起床时间，自动计分、排名，并发放称号和徽章。
 
 网址：https://earlysleep.cc.cd
 
@@ -32,6 +32,8 @@
 | 0:31 到 1:00 | -1 |
 | 1:01 到 1:30 | -2 |
 | 1:30 以后 | -3 |
+
+一晚分两段睡时，按第一段的入睡时间计分。两段合计睡够 7.5 小时，额外加 1 分，夜醒时间不计入睡眠时长。
 
 ---
 
@@ -69,3 +71,5 @@ Scores are based on the time each person fell asleep, in their own local time.
 | 0:31 to 1:00 | -1 |
 | 1:01 to 1:30 | -2 |
 | After 1:30 | -3 |
+
+If a night has two sleep periods, the first one sets the score. Sleeping at least 7.5 hours in total earns 1 extra point. Time awake at night is not counted as sleep.
