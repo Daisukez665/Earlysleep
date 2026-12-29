@@ -32,3 +32,40 @@
 | 0:31 到 1:00 | -1 |
 | 1:01 到 1:30 | -2 |
 | 1:30 以后 | -3 |
+
+---
+
+# Early Sleep Contest
+
+A bedtime contest page for friends. Each person logs when they lay down, fell asleep and got up. The page scores each night, ranks everyone, and awards titles and badges. The page itself is in Chinese.
+
+Website: https://earlysleep.cc.cd
+
+## Files
+
+- `worker.js`: the full program running online, with both the page and the data API. Deployed on Cloudflare Workers.
+- `index.html`: the source of the page. Its content is already included in `worker.js`.
+
+Members and sleep records are stored in a Cloudflare D1 database, not in this repository.
+
+## Redeploying
+
+1. Create a D1 database in Cloudflare.
+2. Create a Worker, paste in all of `worker.js`, and deploy it.
+3. Under Bindings, add the database with the variable name `DB`. The tables are created automatically.
+4. Under Domains, connect your domain.
+5. Open the page and sign up. The first person to sign up becomes the organizer.
+
+## Scoring
+
+Scores are based on the time each person fell asleep, in their own local time.
+
+| Fell asleep | Points |
+| --- | --- |
+| 23:00 or earlier | +3 |
+| 23:01 to 23:30 | +2 |
+| 23:31 to 23:59 | +1 |
+| 0:00 to 0:30 | 0 |
+| 0:31 to 1:00 | -1 |
+| 1:01 to 1:30 | -2 |
+| After 1:30 | -3 |
