@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="zh-CN"><head><meta charset="utf-8">
 <meta name="theme-color" content="#0a1538"><title>早睡比赛</title>
-<meta name="description" content="朋友之间的早睡比赛，每晚记录躺下、入睡和起床时间。">
+<meta name="description" content="朋友之间的早睡比赛，每晚记录入睡和起床时间。">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=ZCOOL+KuaiLe&display=swap" media="print" onload="this.media='all'">
 <style>:root{--k:1}@media(min-width:700px){:root{--k:.86}h1{font-size:36px!important}}
@@ -32,10 +32,10 @@ header{padding-bottom:0}.top{display:flex;justify-content:space-between;align-it
 .axis span:first-child{transform:none}.axis span:last-child{transform:translateX(-100%)}
 .sl{margin:0 0 14px}.sl>div:first-child{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:3px}.sl b{font-weight:600}.sl small{font-weight:400;font-size:calc(13px*var(--k));color:var(--soft);margin-left:4px}
 .track{height:26px;background:var(--deep);border-radius:13px;overflow:hidden}.track i{position:absolute;top:0;bottom:0}
-.track .bed{background:repeating-linear-gradient(135deg,var(--soft) 0 4px,transparent 4px 8px)}.track .zz{background:var(--moon);border-radius:13px}.track .late{background:var(--dog)}
+.track .zz{background:var(--moon);border-radius:13px}.track .late{background:var(--dog)}
 .track .cut{width:2px;background:#fff;box-shadow:0 0 0 1px var(--deep);z-index:1}.empty{background:var(--deep);border-radius:16px;padding:24px 18px;margin-top:14px}
 </style>
-<header><div class="top"><div><h1>早睡比赛</h1><p class="soft" id="tag">熬夜是狗</p></div>
+<header><div class="top"><div><h1>早睡比赛</h1><p class="soft" id="tag">熬夜是狗</p><p id="when" style="margin:6px 0 0;font-weight:600"></p></div>
 <svg viewBox="0 0 250 120" role="img" aria-label="月亮下睡着的小狗"><path d="M203 12a30 30 0 1 0 27 43 25 25 0 0 1-27-43z" fill="#ffedae"/><g fill="#f3f8f4"><circle cx="40" cy="26" r="2.5"/><circle cx="92" cy="14" r="2"/><circle cx="140" cy="36" r="2.5"/><circle cx="68" cy="52" r="1.8"/></g><path d="M0 104q60-18 125-8t125-4v28H0z" fill="#2b4192"/><path d="M62 100c-4-30 24-44 54-42 32 2 50 20 46 42z" fill="#ff8262"/><path d="M100 100c10-14 40-16 62 0z" fill="#d9603f"/><path d="M158 98c14 2 20-8 12-16" fill="none" stroke="#ff8262" stroke-width="9" stroke-linecap="round"/><ellipse cx="72" cy="86" rx="27" ry="19" fill="#ff9b7e"/><path d="M80 70c14-6 22 8 14 24-10 0-16-12-14-24z" fill="#b84a2c"/><ellipse cx="47" cy="88" rx="5" ry="4" fill="#0a1538"/><path d="M59 81q5 5 10 0" fill="none" stroke="#0a1538" stroke-width="2.5" stroke-linecap="round"/></svg></div>
 <div id="status" role="status">正在读取比赛数据…</div></header>
 <style>#vseg{display:flex;gap:6px;margin-bottom:12px}#vseg button{flex:1 1 auto;padding:4px 6px;min-height:40px;font-size:calc(14px*var(--k));white-space:nowrap}#vseg button[aria-pressed=true]{background:var(--ink);color:var(--deep)}@media(min-width:700px){#vseg{max-width:560px}}
@@ -51,12 +51,11 @@ header{padding-bottom:0}.top{display:flex;justify-content:space-between;align-it
 details{margin-top:18px;border-top:1.5px solid var(--line);padding-top:6px}summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:600}#pv{padding-left:20px}
 .times.two{grid-template-columns:repeat(2,minmax(0,1fr))}@media(max-width:560px){.times{gap:8px}.times input{padding:9px 4px;text-align:center}}
 </style>
-<section id="entry"><h2>录入作息</h2><p>录入<b id="nightName2"></b> 睡眠数据。睡前可以先记躺下，早上再补另外两个。</p>
+<section id="entry"><h2>录入作息</h2><p>录入<b id="nightName2"></b> 睡眠数据。早上填昨晚几点睡着、今天几点起床。</p>
 <form id="login"><div class="lg"><div><label for="name">昵称</label><input id="name" maxlength="12" autocomplete="username"></div><div><label for="pin">四位数密码</label><input id="pin" type="password" inputmode="numeric" maxlength="4" autocomplete="current-password"></div></div><button class="main" id="enter">进入</button><p id="loginMsg" role="status"></p><p>第一次填入四位数密码作为识别，用作编辑自己的数据，不要使用自己私密常用的密码。</p></form>
 <div id="hello" class="row between" hidden><b id="meName"></b><button type="button" id="out">换人</button></div>
-<form id="log" hidden style="margin-top:18px"><div class="times">
-<div><label for="bed">躺下</label><input type="time" id="bed"><button type="button" data-now="bed">现在</button></div>
-<div><label for="sleep">入睡</label><input type="time" id="sleep"><button type="button" id="plus">躺下+15分</button></div>
+<form id="log" hidden style="margin-top:18px"><div class="times two">
+<div><label for="sleep">入睡</label><input type="time" id="sleep"></div>
 <div><label for="wake">起床</label><input type="time" id="wake"><button type="button" data-now="wake">现在</button></div></div>
 <div id="seg2" class="times two" style="margin-top:12px" hidden><div><label for="sleep2">又睡着</label><input type="time" id="sleep2"></div><div><label for="wake2">又起床</label><input type="time" id="wake2"></div></div>
 <button type="button" id="seg2btn" style="margin-top:10px;min-height:38px;padding:5px 14px;font-size:calc(14px*var(--k))">加第二段睡眠</button>
@@ -82,7 +81,7 @@ details{margin-top:18px;border-top:1.5px solid var(--line);padding-top:6px}summa
 <section id="wall"><div class="row between"><h2>印章墙</h2><div class="row"><button id="older">更早 14 晚</button><button id="newer">更近 14 晚</button></div></div><p class="soft" id="gridTip">点格子可以查看，点自己的格子可以修改。</p><div class="scroll" id="grid"></div><div id="pick" class="row between" hidden><span id="pickText" role="status"></span><button type="button" id="pickBtn">剔除这晚</button></div></section>
 
 <style>#rules{background:var(--panel)}#rules .f{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:14px 0}#tiers{max-width:520px}#tiers b{font-size:calc(19px*var(--k))}#tiers li:nth-last-child(n+2):nth-last-child(-n+4) b{color:var(--dog)}#mem,#tiers{list-style:none;padding:0}#mem li,#tiers li{display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--line);padding:6px 0}</style>
-<section id="rules"><h2>计分规则</h2><p>按入睡时间计分，以各自当地时间为准。分两段睡的，按第一段入睡算。两段加起来睡够 7.5 小时，再加 1 分，夜醒时间不算在内。没录入的晚上不计分。异常记录可由发起人剔除，剔除后不计分，也不计入徽章。同分时，平均入睡更早的排前面。</p><ul id="tiers"></ul><p id="dates"></p>
+<section id="rules"><h2>计分规则</h2><p>按入睡时间计分，以各自当地时间为准。分两段睡的，按第一段入睡算。两段加起来睡够 7.5 小时，再加 1 分，夜醒时间不算在内。没录入的晚上不计分。异常记录可由发起人剔除，剔除后不计分，也不计入徽章。同分时，平均入睡更早的排前面。</p><p>别人只能看到你在比赛日期内的记录，其他日子的只有你自己登录后能看到。</p><ul id="tiers"></ul><p id="dates"></p>
 <div id="season" hidden><details><summary>比赛日期</summary><form id="cfg"><div class="f"><div><label for="cStart">开始日期（可不填）</label><input type="date" id="cStart"></div><div><label for="cEnd">结束日期（可不填）</label><input type="date" id="cEnd"></div></div><button>保存日期</button></form></details>
 <details><summary>管理成员</summary><ul id="mem"></ul></details><p id="cfgMsg" role="status"></p></div></section>
 
@@ -106,7 +105,7 @@ const MEDALS=[
 ['北斗七星','连续 7 晚没熬夜','<path d="M12 24l9 4 8 5 8 5 3 9 13-3-2-10-14-1" fill="none" stroke="#8ea4ee" stroke-width="1.5"/>'+[[12,24],[21,28],[29,33],[37,38],[40,47],[53,44],[51,34]].map(p=>`<circle cx="${p[0]}" cy="${p[1]}" r="3.2" fill="#ffedae"/>`).join(''),L=>run(L,7,good)],
 ['满月','连续 28 晚没熬夜','<circle cx="32" cy="32" r="18" fill="#ffedae"/><circle cx="26" cy="27" r="4" fill="#e6cf82"/><circle cx="39" cy="36" r="5" fill="#e6cf82"/><circle cx="29" cy="42" r="2.5" fill="#e6cf82"/>',L=>run(L,28,good)],
 ['金枕头','连续 7 晚 23:00 及以前睡着',pillow('#ffc94d'),L=>run(L,7,by11)],
-['沾枕就着','躺下 15 分钟内睡着，累计 3 晚',pillow('#cfdcff')+'<path d="M38 12h8l-8 9h8" fill="none" stroke="#ffedae" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>',L=>times(L,3,l=>l.c.lat!==null&&l.c.lat<=15)],
+['灰姑娘','零点前睡着，累计 5 晚','<path d="M32 21c-3-5 0-8 4-9" fill="none" stroke="#7fbf6a" stroke-width="4" stroke-linecap="round"/><ellipse cx="21" cy="35" rx="9" ry="13" fill="#e8743b"/><ellipse cx="43" cy="35" rx="9" ry="13" fill="#e8743b"/><ellipse cx="32" cy="35" rx="10" ry="14" fill="#ff9b55"/><path d="M32 27v8l5 3" fill="none" stroke="#0a1538" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>',L=>times(L,5,l=>l.c.s<720)],
 ['睡饱了','睡够 8 小时，累计 5 晚','<path d="M12 22v26M12 40h40v8M52 40v-5q0-6-7-6H26v11" fill="none" stroke="#cfdcff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="19" cy="32" r="4.5" fill="#ff9b7e"/>',L=>times(L,5,l=>l.c.len>=480)],
 ['生物钟','连续 5 晚没熬夜，入睡时间相差不超过 30 分钟','<circle cx="32" cy="35" r="15" fill="#cfdcff"/><path d="M32 35v-9M32 35l7 4" stroke="#0a1538" stroke-width="3" stroke-linecap="round"/><path d="M16 21l7-6M48 21l-7-6" stroke="#ffedae" stroke-width="5" stroke-linecap="round"/>',L=>L.some((l,i)=>{const g=L.slice(i,i+5),v=g.map(x=>x.c.s);return g.length===5&&g.every((x,j)=>good(x)&&(!j||shift(g[j-1].date,1)===x.date))&&Math.max(...v)-Math.min(...v)<=30})],
 ['早起的鸟','没熬夜而且 7:30 前起床，累计 5 晚','<path d="M14 36q2-15 17-15 9 0 12 7l8 3-8 3q-2 14-16 14-9 0-13-12z" fill="#ff9b7e"/><path d="M22 34q9-3 14 4-8 7-14-4z" fill="#d9603f"/><circle cx="38" cy="28" r="2" fill="#0a1538"/>',L=>times(L,5,l=>good(l)&&l.c.w!==null&&l.c.w<=1170)],
@@ -145,7 +144,7 @@ async function api(q){
 const act=q=>api({...q,id:me.id,pin:me.pin,tz:myTz});
 
 function calc(l){
-  const b=ab(l.bed),s1=ab(l.sleep);let w1=ab(l.wake),s2=ab(l.sleep2),w2=ab(l.wake2);
+  const s1=ab(l.sleep);let w1=ab(l.wake),s2=ab(l.sleep2),w2=ab(l.wake2);
   if(w1!==null&&s1!==null&&w1<=s1)w1+=1440;
   const two=s1!==null&&w1!==null&&s2!==null&&w2!==null;
   if(two){if(s2<w1)s2+=1440;while(w2<=s2)w2+=1440}
@@ -153,14 +152,13 @@ function calc(l){
   const s=s1,w=two?w2:w1; // 分两段时，按第一段入睡计分
   const len=s1!==null&&w1!==null?Math.max(0,w1-s1+(two?w2-s2:0)-(+l.awake||0)):null;
   const plus=len!==null&&len>=FULL.min?FULL.pt:0,pt=s===null?null:(TIERS.find(t=>s<=ab(t.till))||LATE).pt+plus;
-  return{b,s,w,len,pt,plus,two,segs,s1,lat:b!==null&&s1!==null?s1-b:null,dog:pt!==null&&s>ab(CUT)};
+  return{s,w,len,pt,plus,two,segs,s1,dog:pt!==null&&s>ab(CUT)};
 }
 const extra=c=>c.plus?'（含睡够 7.5 小时的 +1）':'';
 const segText=c=>c.segs.map(([a,b])=>clock(a)+(b===null?' 入睡':' 到 '+clock(b))).join('，');
 function check(l){
   const c=calc(l);
-  if(!l.bed&&!l.sleep&&!l.wake)return'至少填一个时间。';
-  if(c.lat!==null&&c.lat<0)return'躺下时间晚于入睡时间，请检查。';
+  if(!l.sleep&&!l.wake)return'至少填一个时间。';
   if((l.sleep2||l.wake2)&&!c.two)return'填第二段时，两段的入睡和起床都要填。';
   if(c.two&&c.w-c.s1>1440)return'第二段要晚于第一段起床，请检查时间。';
   if(c.segs.some(([a,b])=>b!==null&&b-a>960))return'睡眠超过 16 小时，请检查时间。';
@@ -220,7 +218,7 @@ $('vseg').onclick=e=>{const b=e.target.closest('[data-vr]');if(b){vr=b.dataset.v
 const vtip=e=>{
   const x=e.clientX-$('vsvg').getBoundingClientRect().left,W=$('vsvg').clientWidth,st=(W-vL-vR)/vb.length;let i=Math.floor((x-vL)/st);if(!vb.length||i<0||i>=vb.length)return;
   const{d,c,x:cutOff}=vb[i],q=$('vcur');if(q){q.setAttribute('x1',vL+st*(i+.5));q.setAttribute('x2',vL+st*(i+.5));q.setAttribute('visibility','visible')}
-  $('vtip').textContent=nm(d)+'：'+(c?.two?`${segText(c)}，共睡 ${dur(c.len)}`:c?`${clock(c.s)} 入睡${c.w===null?'':`，${clock(c.w)} 起床，睡 ${dur(c.len)}`}`:cutOff?'已剔除，不计入比赛':'没有记录');
+  $('vtip').textContent=nm(d)+'：'+(c?.two?`${segText(c)}，共睡 ${dur(c.len)}`:c?`${clock(c.s)} 入睡${c.w===null?'':`，${clock(c.w)} 起床，睡 ${dur(c.len)}`}`:cutOff?'已剔除，不计入比赛':none(vp,d));
 };
 $('vsvg').onclick=vtip;$('vsvg').onpointermove=vtip;
 function drawNight(){drawDay();$('prev').disabled=false;drawTrend()}
@@ -230,17 +228,16 @@ function drawDay(){
   const ps=active();
   if(!ps.length){$('chart').innerHTML=`<div class="empty"><b>${loaded?'还没有人加入':'等待数据'}</b><p class="soft">${loaded?'在下面输入昵称和四位数密码就能加入。第一个加入的人是发起人。':'读取完成后，这里会画出每个人当晚的作息。'}</p></div>`;return}
   const R=ps.map(p=>{const l=logs.get(key(p.id,night));return{p,l,c:l&&calc(l)}}).sort((a,b)=>(a.c?.s??9999)-(b.c?.s??9999));
-  let lo=480,hi=1320;for(const{c}of R)if(c){for(const v of[c.b,c.s1])if(v!==null)lo=Math.min(lo,Math.floor(v/60)*60);for(const v of[c.w,c.s])if(v!==null)hi=Math.max(hi,Math.ceil((v+1)/60)*60)}
+  let lo=480,hi=1320;for(const{c}of R)if(c){for(const v of[c.s1])if(v!==null)lo=Math.min(lo,Math.floor(v/60)*60);for(const v of[c.w,c.s])if(v!==null)hi=Math.max(hi,Math.ceil((v+1)/60)*60)}
   const W=hi-lo,x=v=>((v-lo)/W*100).toFixed(2)+'%';let ax='';
   for(let i=0;i<=4;i++){const v=lo+W*i/4;ax+=`<span style="left:${x(v)}">${clock(v)}</span>`}
   $('chart').innerHTML=`<div class="axis" aria-hidden="true">${ax}</div>`+R.map(({p,l,c})=>{
     let bars='',t=night>curNight(p.tz||myTz)?'那边还没到这一晚':'未录入';const away=p.tz&&zoned(p.tz).t!==zoned(myTz).t?`<small>${esc(tzName(p.tz))}，现在 ${zoned(p.tz).t}</small>`:'';
     if(c){
-      if(c.b!==null)bars+=`<i class="bed" style="left:${x(c.b)};width:${c.lat!==null?(c.lat/W*100)+'%':'6px'}"></i>`;
       for(const[a,z]of c.segs)bars+=`<i class="zz ${c.dog?'late':''}" style="left:${x(a)};width:${z!==null?((z-a)/W*100)+'%':'10px'}"></i>`;
-      t=[l.bed&&'躺下 '+l.bed,...(c.two?[segText(c)]:[l.sleep&&'入睡 '+l.sleep,l.wake&&'起床 '+l.wake])].filter(Boolean).join('，');
+      t=(c.two?[segText(c)]:[l.sleep&&'入睡 '+l.sleep,l.wake&&'起床 '+l.wake]).filter(Boolean).join('，');
     }
-    return`<div class="sl"><div><b>${esc(p.name)}${l?.x?' 已剔除':c&&c.pt!==null?` ${sg(c.pt)}${c.dog?' 狗':''}`:''} ${away}</b><span class="soft">${esc(t)}</span></div><div class="track">${bars}<i class="cut" style="left:${x(ab(CUT))}"></i></div></div>`}).join('')+'<p class="soft">白线是 0:30，人狗分界线。斜纹是卧床时间。时间以所在地为准。</p>';
+    return`<div class="sl"><div><b>${esc(p.name)}${l?.x?' 已剔除':c&&c.pt!==null?` ${sg(c.pt)}${c.dog?' 狗':''}`:''} ${away}</b><span class="soft">${esc(t)}</span></div><div class="track">${bars}<i class="cut" style="left:${x(ab(CUT))}"></i></div></div>`}).join('')+'<p class="soft">白线是 0:30，人狗分界线。时间以所在地为准。</p>';
 }
 function drawWho(){
   $('login').hidden=!!me;$('gridTip').textContent='点格子可以查看，点自己的格子可以修改。'+(me?.admin?'你是发起人，点别人的格子可以剔除异常记录。':'');$('log').hidden=!me;$('hello').hidden=!me;$('season').hidden=!me?.admin;
@@ -249,14 +246,14 @@ function drawWho(){
   pid=me.id;
   $('del').hidden=!logs.has(key(pid,night));
 }
-const form=()=>({date:night,bed:$('bed').value,sleep:$('sleep').value,wake:$('wake').value,sleep2:$('seg2').hidden?'':$('sleep2').value,wake2:$('seg2').hidden?'':$('wake2').value,awake:+$('awake').value||0,note:$('note').value.trim(),mood});
+const form=()=>({date:night,sleep:$('sleep').value,wake:$('wake').value,sleep2:$('seg2').hidden?'':$('sleep2').value,wake2:$('seg2').hidden?'':$('wake2').value,awake:+$('awake').value||0,note:$('note').value.trim(),mood});
 function show2(on){$('seg2').hidden=!on;$('seg2btn').textContent=on?'去掉第二段':'加第二段睡眠'}
-function fill(l={}){for(const k of['bed','sleep','wake','sleep2','wake2','note'])$(k).value=l[k]||'';show2(!!l.sleep2);$('awake').value=l.awake||'';mood=l.mood||0;drawMood();preview()}
+function fill(l={}){for(const k of['sleep','wake','sleep2','wake2','note'])$(k).value=l[k]||'';show2(!!l.sleep2);$('awake').value=l.awake||'';mood=l.mood||0;drawMood();preview()}
 function load(){dirty=false;const l=logs.get(key(pid,night));fill(l);if(l?.x)$('calc').textContent='这晚已被发起人剔除，不计入比赛。'}
 function drawMood(){$('mood').innerHTML=MOOD.map((m,i)=>`<button type="button" data-m="${i+1}" aria-pressed="${mood===i+1}">${m}</button>`).join('')}
 function preview(){
-  const l=form(),c=calc(l);if(!l.bed&&!l.sleep&&!l.wake){$('calc').textContent='';return}
-  $('calc').textContent=check(l)||[c.lat!==null&&`${c.lat} 分钟睡着`,c.len!==null&&`睡了 ${dur(c.len)}`,c.pt!==null&&`这晚 ${sg(c.pt)} 分${extra(c)}`].filter(Boolean).join('，');
+  const l=form(),c=calc(l);if(!l.sleep&&!l.wake){$('calc').textContent='';return}
+  $('calc').textContent=check(l)||[c.len!==null&&`睡了 ${dur(c.len)}`,c.pt!==null&&`这晚 ${sg(c.pt)} 分${extra(c)}`].filter(Boolean).join('，');
 }
 function inRange(d,tz){if(cfg.start&&d<cfg.start||cfg.end&&d>cfg.end)return false;const n=curNight(tz);return range==='all'||(range==='7'?d>shift(n,-7):d.slice(0,7)===n.slice(0,7))}
 function ranks(){
@@ -272,10 +269,11 @@ function drawRank(){
   $('rank').innerHTML=ranks().map((x,i)=>`<li><span class="n">${x.n?i+1:''}</span><span class="nm">${esc(x.p.name)}<span class="ti">${honour(x.p.id).title}</span></span><span class="pt">${x.n?sg(x.pt)+'<small> 分</small>':''}</span><span class="d">${x.n?[`录入 ${x.n} 晚，做狗 ${x.dog} 晚`,'平均入睡 '+clock(x.s),x.len!==null&&'平均睡 '+dur(x.len),x.st>1&&`连续 ${x.st} 晚没熬夜`].filter(Boolean).join('，'):'这段时间没有记录'}</span><span class="bs">${honour(x.p.id).medals.map(m=>medalSvg(m)).join('')}</span></li>`).join('')||'<li style="display:block" class="soft">有人加入后开始排名。</li>';
 }
 let sel=null;
+const inSeason=d=>!(cfg.start&&d<cfg.start||cfg.end&&d>cfg.end),none=(p,d)=>p!==me?.id&&!inSeason(d)?'不在比赛日期内，不公开':'没有记录';
 function drawPick(){
   const p=sel&&active().find(x=>x.id===sel.p);$('pick').hidden=!p;if(!p)return;
   const l=logs.get(key(sel.p,sel.d)),c=l&&calc(l);
-  $('pickText').textContent=`${p.name}，${nm(sel.d)}：`+(l?[l.bed&&l.bed+' 躺下',...(c.two?[segText(c)]:[l.sleep&&l.sleep+' 入睡',l.wake&&l.wake+' 起床']),l.x?'已剔除，不计入比赛':c.pt!==null&&sg(c.pt)+' 分'+extra(c),l.note].filter(Boolean).join('，'):'没有记录');
+  $('pickText').textContent=`${p.name}，${nm(sel.d)}：`+(l?[...(c.two?[segText(c)]:[l.sleep&&l.sleep+' 入睡',l.wake&&l.wake+' 起床']),l.x?'已剔除，不计入比赛':c.pt!==null&&sg(c.pt)+' 分'+extra(c),l.note].filter(Boolean).join('，'):none(sel.p,sel.d));
   $('pickBtn').hidden=!me?.admin||!l;$('pickBtn').textContent=l?.x?'恢复计入':'剔除这晚';
 }
 function drawGrid(){drawPick();
@@ -284,7 +282,7 @@ function drawGrid(){drawPick();
 }
 function drawRules(){
   $('tiers').innerHTML=[...TIERS,LATE,FULL].map(t=>`<li><span>${t.t}</span><b>${sg(t.pt)}</b></li>`).join('');
-  $('dates').textContent=cfg.start||cfg.end?`比赛日期：${cfg.start||'不限'} 到 ${cfg.end||'不限'}。`:'';
+  $('dates').textContent=me?.admin&&!cfg.start&&!cfg.end?'还没有设比赛日期，所有记录都会公开。':'';$('when').textContent=cfg.start||cfg.end?`比赛日期：${cfg.start?nm(cfg.start):'不限'} 到 ${cfg.end?nm(cfg.end):'不限'}`:'';
   $('mem').innerHTML=!me?.admin?'':players.filter(p=>p.id!==me.id).map(p=>`<li><span>${esc(p.name)}${p.gone?'（已移出）':p.claimed?'':'（未设密码）'}</span><span class="row">${p.claimed&&!p.gone?`<button data-x="reset" data-g="${esc(p.id)}">重设密码</button>`:''}<button data-x="gone" data-g="${esc(p.id)}">${p.gone?'恢复':'移出'}</button></span></li>`).join('')||'<li>还没有其他成员。</li>';
 }
 function fillCfg(){$('cStart').value=cfg.start||'';$('cEnd').value=cfg.end||''}
@@ -302,7 +300,7 @@ $('login').onsubmit=async e=>{
     else{me={...j.me,pin};pid=me.id;keep();askReset();$('pin').value='';$('loginMsg').textContent='';draw();fillCfg();load()}}
   catch(x){$('loginMsg').textContent=x.message}$('enter').disabled=false;
 };
-$('out').onclick=()=>{me=null;pid='';keep();fill();dirty=false;draw()};
+$('out').onclick=()=>{me=null;pid='';keep();fill();dirty=false;logs=new Map([...logs].filter(([,l])=>inSeason(l.date)));draw();refresh()};
 $('prev').onclick=()=>{if(vr==='d')go(shift(night,-1));else{vo++;drawNight()}};$('next').onclick=()=>{if(vr==='d')go(shift(night,1));else{vo--;drawNight()}};
 $('grid').onclick=e=>{const b=e.target.closest('[data-d]');if(!b)return;const{p,d}=b.dataset;
   if(p===me?.id){sel=null;drawPick();vr='d';go(d,p);$('entry').scrollIntoView()}else{sel={p,d};drawPick()}};
@@ -313,7 +311,6 @@ $('mood').onclick=e=>{const b=e.target.closest('[data-m]');if(b){mood=mood===+b.
 $('log').oninput=()=>{dirty=true;preview()};
 $('log').onclick=e=>{const k=e.target.dataset?.now;if(k){$(k).value=zoned(tzOf(pid)).t;dirty=true;preview()}};
 $('seg2btn').onclick=()=>{const on=$('seg2').hidden;show2(on);if(!on)$('sleep2').value=$('wake2').value='';dirty=true;preview()};
-$('plus').onclick=()=>{const b=ab($('bed').value);if(b===null){$('calc').textContent='先填躺下时间。';return}$('sleep').value=clock(b+15);dirty=true;preview()};
 // 把自己的徽章画成一张图片
 const pic=svg=>new Promise((ok,no)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=no;i.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg.replace('<svg ','<svg xmlns="http://www.w3.org/2000/svg" '))});
 async function badgeImage(){
@@ -346,17 +343,17 @@ $('mk').onclick=async()=>{
 };
 async function guard(fn){if(busy)return;busy=true;$('save').disabled=true;try{await fn()}catch(x){$('calc').textContent=x.message}busy=false;$('save').disabled=false}
 $('log').onsubmit=e=>{e.preventDefault();const l=form(),er=night>curNight(tzOf(pid))?'当地还没到这一晚，不能录入。':check(l);if(er){$('calc').textContent=er;return}
-  guard(async()=>{const k=key(pid,night);const h0=honour(pid);await act({a:'save',p:pid,log:l});const h1=honour(pid),got=h1.medals.filter(m=>!h0.medals.includes(m)).map(m=>m[0]);if(k===key(pid,night)){dirty=false;$('calc').textContent=l.sleep?`已保存，这晚 ${sg(calc(l).pt)} 分${extra(calc(l))}。${got.length?`获得徽章：${got.join('、')}。`:''}${h1.i>h0.i?`升为“${h1.title}”！`:''}`:'已保存，早上记得补入睡和起床。'}})};
+  guard(async()=>{const k=key(pid,night);const h0=honour(pid);await act({a:'save',p:pid,log:l});const h1=honour(pid),got=h1.medals.filter(m=>!h0.medals.includes(m)).map(m=>m[0]);if(k===key(pid,night)){dirty=false;$('calc').textContent=l.sleep?`已保存，这晚 ${sg(calc(l).pt)} 分${extra(calc(l))}。${got.length?`获得徽章：${got.join('、')}。`:''}${h1.i>h0.i?`升为“${h1.title}”！`:''}`:'已保存，记得补上入睡时间。'}})};
 $('del').onclick=()=>guard(async()=>{const l=logs.get(key(pid,night)),p=pid;if(!l)return;await act({a:'del',p,date:l.date});undo={p,l};fill();dirty=false;$('undo').hidden=false;$('calc').textContent='已删除。'});
 $('undo').onclick=()=>guard(async()=>{if(!undo)return;const{p,l}=undo;await act({a:'save',p,log:l});undo=null;$('undo').hidden=true;fill(l);$('calc').textContent='已恢复。'});
 $('mem').onclick=async e=>{const b=e.target.closest('[data-g]');if(!b)return;const p=players.find(x=>x.id===b.dataset.g),r=b.dataset.x==='reset';b.disabled=true;
   try{await act(r?{a:'reset',p:p.id}:{a:'gone',p:p.id,gone:!p.gone});$('cfgMsg').textContent=r?`已清除 ${p.name} 的密码。TA 下次进入时填的四位数就是新密码。`:p.gone?`已恢复 ${p.name}。`:`已移出 ${p.name}，记录还保留着。`}catch(x){b.disabled=false;$('cfgMsg').textContent=x.message}};
 $('export').onclick=async()=>{
-  if(!me)return;try{await api()}catch(x){$('expMsg').textContent=x.message;return}if(!me)return;
+  if(!me)return;try{await sync()}catch(x){$('expMsg').textContent=x.message;return}if(!me)return;
   // 开头是 = + - @ 的文字前加单引号，避免被 Excel 当成公式
   const q=v=>{v=String(v??'');if(/^[=+\-@]/.test(v)&&!/^-?\d+$/.test(v))v="'"+v;return/[",\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v};
   const L=[...logs.values()].filter(l=>l.p===me.id).sort((a,b)=>a.date<b.date?-1:1);
-  const csv=[['日期','躺下','入睡','起床','又睡着','又起床','夜醒分钟','睡眠分钟','得分','精神','备注','是否剔除'],...L.map(l=>{const c=calc(l);return[l.date,l.bed,l.sleep,l.wake,l.sleep2,l.wake2,l.awake||'',c.len??'',c.pt??'',MOOD[l.mood-1]||'',l.note,l.x?'已剔除':'']})].map(x=>x.map(q).join(',')).join('\r\n');
+  const csv=[['日期','入睡','起床','又睡着','又起床','夜醒分钟','睡眠分钟','得分','精神','备注','是否剔除'],...L.map(l=>{const c=calc(l);return[l.date,l.sleep,l.wake,l.sleep2,l.wake2,l.awake||'',c.len??'',c.pt??'',MOOD[l.mood-1]||'',l.note,l.x?'已剔除':'']})].map(x=>x.map(q).join(',')).join('\r\n');
   const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+csv],{type:'text/csv;charset=utf-8'}));a.download=`我的睡眠记录_${zoned(myTz).date}.csv`;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),60000);
   $('expMsg').textContent=`已导出 ${L.length} 晚的记录，可以用 Excel 打开。日期指当晚，早上起床算前一天。`;
 };
@@ -369,9 +366,17 @@ $('copy').onclick=async()=>{
   catch(e){$('report').value=t;$('report').hidden=false;$('report').focus();$('report').select()}
 };
 let today=curNight();
+// 登录后取自己的全部记录和别人比赛期间的记录，没登录时只取比赛期间的
+async function sync(){
+  if(!me)return api();
+  try{await act({a:'me'})}catch(x){
+    if(/密码不对|重新登录/.test(x.message)){me=null;pid='';keep()}
+    await api();if(!me)fillCfg();else throw x;
+  }
+}
 async function refresh(){
   const n=curNight();if(n!==today){const f=night===today&&!dirty;today=n;if(f)go(n)}
-  try{await api();if(!dirty&&!undo&&!$('entry').contains(document.activeElement))load()}catch(x){if(!busy)say(x.message)}
+  try{await sync();if(!dirty&&!undo&&!$('entry').contains(document.activeElement))load()}catch(x){if(!busy)say(x.message)}
 }
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)refresh()});
 setInterval(()=>{if(!document.hidden)refresh()},60000);

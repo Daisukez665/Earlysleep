@@ -1,6 +1,6 @@
 # 早睡比赛
 
-朋友之间的早睡比赛网页。每人每晚记录躺下、入睡和起床时间，自动计分、排名，并发放称号和徽章。
+朋友之间的早睡比赛网页。每人每晚记录入睡和起床时间，自动计分、排名，并发放称号和徽章。
 
 网址：https://earlysleep.cc.cd
 
@@ -35,11 +35,15 @@
 
 一晚分两段睡时，按第一段的入睡时间计分。两段合计睡够 7.5 小时，额外加 1 分，夜醒时间不计入睡眠时长。
 
+## 数据可见范围
+
+每个人登录后可以看到自己的全部记录。他人的记录仅在比赛日期内可见。未设置比赛日期时，所有记录均公开。
+
 ---
 
 # Early Sleep Contest
 
-A bedtime contest page for friends. Each person logs when they lay down, fell asleep and got up. The page scores each night, ranks everyone, and awards titles and badges. The page itself is in Chinese.
+A bedtime contest page for friends. Each person logs when they fell asleep and got up. The page scores each night, ranks everyone, and awards titles and badges. The page itself is in Chinese.
 
 Website: https://earlysleep.cc.cd
 
@@ -73,3 +77,7 @@ Scores are based on the time each person fell asleep, in their own local time.
 | After 1:30 | -3 |
 
 If a night has two sleep periods, the first one sets the score. Sleeping at least 7.5 hours in total earns 1 extra point. Time awake at night is not counted as sleep.
+
+## Who can see what
+
+After signing in, you can see all of your own records. Other people's records are visible only within the contest dates. If no contest dates are set, all records are public.
