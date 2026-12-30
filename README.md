@@ -1,6 +1,6 @@
 # 早睡比赛
 
-朋友之间的早睡比赛网页。每人每晚记录入睡和起床时间，自动计分、排名，并发放称号和徽章。
+早睡比赛网页。公开比赛任何人都可以参加，也可以自建比赛，只邀请朋友。每人每晚记录入睡和起床时间，自动计分、排名，并发放称号和徽章。
 
 网址：https://earlysleep.cc.cd
 
@@ -62,15 +62,11 @@
 
 安卓 App 打开的是同一个网页。在安卓 14 及以上的手机上，可以从系统的“健康数据共享”读取睡眠记录并填入表格。读取前需本人授权，填入的时间可以手动修改，保存后才会提交。
 
-## 点击量
-
-点击量由 GoatCounter 统计，包括设备、系统、屏幕大小和地区，不含昵称和睡眠记录。发起人登录后的访问不计入。
-
 ---
 
-# Early Sleep Contest
+# EarlySleep
 
-A bedtime contest page for friends. Each person logs when they fell asleep and got up. The page scores each night, ranks everyone, and awards titles and badges. The page is available in Chinese, English and French.
+A bedtime contest page. Anyone can join the public contest, or create a private one for friends. Each person logs when they fell asleep and got up. The page scores each night, ranks everyone, and awards titles and badges. The page is available in Chinese, English and French.
 
 Website: https://earlysleep.cc.cd
 
@@ -132,15 +128,11 @@ One account works in every contest, and sleep is logged only once. Members, rank
 
 The Android app opens the same page. On Android 14 or later, it can read sleep data from Health Connect and fill in the form. The user must grant permission first. The times can be changed by hand and are submitted only after saving.
 
-## Visit counts
-
-Visits are counted with GoatCounter, including device, system, screen size and region. Nicknames and sleep records are not sent. Visits by the signed-in organizer are not counted.
-
 ---
 
 # Défi dodo
 
-Une page de défi entre amis pour se coucher plus tôt. Chaque personne note l’heure où elle s’est endormie et celle du lever. La page calcule les points de chaque nuit, établit le classement et attribue des titres et des badges. Elle est offerte en chinois, en anglais et en français.
+Une page de défi pour se coucher plus tôt. Le défi public est ouvert à tous, et chacun peut créer un défi privé entre amis. Chaque personne note l’heure où elle s’est endormie et celle du lever. La page calcule les points de chaque nuit, établit le classement et attribue des titres et des badges. Elle est offerte en chinois, en anglais et en français.
 
 Site : https://earlysleep.cc.cd
 
@@ -201,7 +193,3 @@ Un même compte sert dans tous les défis, et le sommeil n’est noté qu’une 
 ## Application Android
 
 L’application Android ouvre la même page. Sous Android 14 ou plus récent, elle peut lire les données de sommeil de Health Connect et remplir le formulaire. L’utilisateur doit d’abord donner son autorisation. Les heures peuvent être modifiées à la main et ne sont envoyées qu’après l’enregistrement.
-
-## Nombre de visites
-
-Les visites sont comptées avec GoatCounter, y compris l’appareil, le système, la taille de l’écran et la région. Les pseudos et les données de sommeil ne sont pas transmis. Les visites de la personne qui organise le défi ne sont pas comptées lorsqu’elle est connectée.
