@@ -302,7 +302,7 @@ const DICT={
 "还没有叫“{0}”的人。确认新加入，再点一次按钮。":["No one is called “{0}” yet. To join with this name, tap the button again.", "Personne ne s’appelle « {0} ». Pour participer sous ce nom, touchez le bouton à nouveau."],
 "的睡眠徽章":["Sleep Badges", "Badges de sommeil"],
 "累计 {0} 晚没熬夜，拿到 {1} 枚徽章":["{0} nights not late, {1} badges", "{0} nuits sans veiller, {1} badges"],
-"早睡比赛，熬夜是狗  {0}":["Early Sleep Contest. Stay up late, you’re a dog. {0}", "Défi dodo. Qui veille tard est un chien. {0}"],
+"早睡比赛，熬夜是狗  {0}":["EarlySleep. Stay up late, you’re a dog. {0}", "Défi dodo. Qui veille tard est un chien. {0}"],
 "两个都是人，难得":["Two humans. A rare sight.", "Deux humains. C’est rare !"],
 "两只狗，谁也别说谁":["Two dogs. No one gets to judge.", "Deux chiens. Match nul, sans jugement."],
 "人是狗类最好的朋友":["Humans are a dog’s best friend", "L’humain est le meilleur ami du chien"],
@@ -353,12 +353,12 @@ const DICT={
 "我的睡眠记录_{0}.csv":["my-sleep-records_{0}.csv", "mon-sommeil_{0}.csv"],
 "已导出 {0} 晚的记录，可以用 Excel 打开。日期指当晚，早上起床算前一天。":["Exported {0} nights. You can open the file in Excel. Each date is the evening the night began.", "Export terminé : {0} nuits. Le fichier s’ouvre dans Excel. Chaque date est celle du soir où la nuit commence."],
 "日期已保存。":["Dates saved.", "Dates enregistrées."],
-"早睡比赛 {0}（各自当地时间）":["Early Sleep Contest, {0} (local times)", "Défi dodo, {0} (heures locales)"],
+"早睡比赛 {0}（各自当地时间）":["EarlySleep, {0} (local times)", "Défi dodo, {0} (heures locales)"],
 "还没有人录入":["No one has logged yet", "Personne n’a encore rien noté"],
 "已复制":["Copied", "Copié"],
 "复制战报":["Copy results", "Copier le bilan"],
-"早睡比赛":["Early Sleep Contest", "Défi dodo"],
-"熬夜是狗":["Stay up late, you’re a dog", "Qui veille tard est un chien"],
+"早睡比赛":["EarlySleep", "Défi dodo"],
+"熬夜是狗":["A sleep contest. Stay up late, you’re a dog.", "Un concours de sommeil. Qui veille tard est un chien."],
 "月亮下睡着的小狗":["A puppy asleep under the moon", "Un chiot endormi sous la lune"],
 "正在读取比赛数据…":["Loading contest data…", "Chargement des données…"],
 "视图":["View", "Affichage"],
@@ -677,7 +677,7 @@ $('login').onsubmit=async e=>{
   if(!name||!/^\d{4}$/.test(pin)){$('loginMsg').textContent=tr('请填昵称和四位数字密码。');return}
   $('enter').disabled=true;
   try{const j=await api({a:'login',name,pin,create:ask,join:ask,tz:myTz});
-    if(j.isNew){ask=true;$('enter').textContent=tr('新加入');$('loginMsg').textContent=tr`还没有叫“${name}”的人。确认新加入，再点一次按钮。`+(room?SP+SEEN():'')}
+    if(j.isNew){ask=true;$('enter').textContent=tr('新加入');$('loginMsg').textContent=tr`还没有叫“${name}”的人。确认新加入，再点一次按钮。`+SP+SEEN()}
     else if(j.join){ask=true;$('enter').textContent=tr('加入比赛');$('loginMsg').textContent=tr('你还没有加入这个比赛。要加入，再点一次按钮。')+SP+SEEN()}
     else{acct={...j.me,pin};me={...acct};pid=me.id;need=false;keep();askReset();$('pin').value='';$('loginMsg').textContent='';draw();fillCfg();load()}}
   catch(x){$('loginMsg').textContent=x.message+pinHint(x)}$('enter').disabled=false;
