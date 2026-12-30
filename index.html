@@ -38,7 +38,12 @@ header{padding-bottom:0}.top{display:flex;justify-content:space-between;align-it
 </style>
 <header><div id="lang" role="group" aria-label="Language"><button type="button" data-l="zh" lang="zh">中文</button><button type="button" data-l="en" lang="en">English</button><button type="button" data-l="fr" lang="fr">Français</button></div><div class="top"><div><h1>早睡比赛</h1><p class="soft" id="tag">熬夜是狗</p><p id="when" style="margin:6px 0 0;font-weight:600"></p></div>
 <svg viewBox="0 0 250 120" role="img" aria-label="月亮下睡着的小狗"><path d="M203 12a30 30 0 1 0 27 43 25 25 0 0 1-27-43z" fill="#ffedae"/><g fill="#f3f8f4"><circle cx="40" cy="26" r="2.5"/><circle cx="92" cy="14" r="2"/><circle cx="140" cy="36" r="2.5"/><circle cx="68" cy="52" r="1.8"/></g><path d="M0 104q60-18 125-8t125-4v28H0z" fill="#2b4192"/><path d="M62 100c-4-30 24-44 54-42 32 2 50 20 46 42z" fill="#ff8262"/><path d="M100 100c10-14 40-16 62 0z" fill="#d9603f"/><path d="M158 98c14 2 20-8 12-16" fill="none" stroke="#ff8262" stroke-width="9" stroke-linecap="round"/><ellipse cx="72" cy="86" rx="27" ry="19" fill="#ff9b7e"/><path d="M80 70c14-6 22 8 14 24-10 0-16-12-14-24z" fill="#b84a2c"/><ellipse cx="47" cy="88" rx="5" ry="4" fill="#0a1538"/><path d="M59 81q5 5 10 0" fill="none" stroke="#0a1538" stroke-width="2.5" stroke-linecap="round"/></svg></div>
-<div id="status" role="status">正在读取比赛数据…</div></header>
+<div id="rooms"></div><div id="status" role="status">正在读取比赛数据…</div></header>
+<style>#rooms{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}#rooms a,#rooms button{display:inline-flex;align-items:center;min-height:36px;padding:3px 13px;border:1.5px solid var(--soft);border-radius:18px;color:var(--ink);text-decoration:none;font-size:calc(14px*var(--k));overflow-wrap:anywhere}#rooms [aria-current]{background:var(--moon);border-color:var(--moon);color:var(--dark)}#rooms .inv{border-color:var(--moon);color:var(--moon)}
+#roomMsg:empty,#mkRoomMsg:empty,#joinMsg:empty,#quitMsg:empty{display:none}.gate>section:not(#entry):not(#rules):not(#make):not(#codeBox){display:none}.gate #entry>p{display:none}#make,#codeBox{background:var(--panel);padding-top:18px;padding-bottom:18px}#make .f{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:12px 0}#codeBox form{display:flex;gap:10px;margin-top:8px;max-width:420px}#join{margin:8px 0}</style>
+<section id="make" hidden><h2>创建自己的比赛</h2><p>只有拿到链接的朋友能加入，也只有成员能看到里面的内容。睡眠记录通用，只需要录一次。</p><form id="mkRoom"><div class="f" id="mkWho"><div><label for="rNick">昵称</label><input id="rNick" maxlength="12" autocomplete="username"></div><div><label for="rPin">四位数密码</label><input id="rPin" type="password" inputmode="numeric" maxlength="4" autocomplete="current-password"></div></div>
+<div class="f"><div><label for="rName">比赛名称</label><input id="rName" maxlength="20" placeholder="比如 宿舍早睡赛"></div><div><label for="rStart">开始日期</label><input type="date" id="rStart"></div><div><label for="rEnd">结束日期</label><input type="date" id="rEnd"></div></div><button class="main" id="mkRoomBtn">创建比赛</button><p id="mkRoomMsg" role="status"></p></form></section>
+<section id="codeBox" hidden><label for="code">邀请码或链接</label><form id="codeForm"><input id="code" autocomplete="off" autocapitalize="off"><button class="main">打开</button></form></section>
 <style>#vseg{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}#vseg button{flex:1 1 auto;padding:4px 6px;min-height:40px;font-size:calc(14px*var(--k));white-space:nowrap}#vseg button[aria-pressed=true]{background:var(--ink);color:var(--deep)}@media(max-width:560px){#vseg{gap:4px}#vseg button{padding:4px 3px}}@media(min-width:700px){#vseg{max-width:600px}}
 #range .chips{margin:10px 0 0;gap:6px}#range .chips button{min-height:36px;padding:3px 12px;font-size:calc(14px*var(--k))}#vstat{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:10px 0 8px}#vstat div{font-size:calc(13px*var(--k));color:var(--soft)}#vstat b{display:block;font-size:calc(17px*var(--k));color:var(--ink);line-height:1.3}#vbox{background:var(--deep);border-radius:14px;padding:6px 4px 2px}#vsvg{display:block;width:100%;height:230px;cursor:pointer;touch-action:pan-y}#vsvg text{font-size:11px;fill:var(--soft)}#vtip{min-height:23px;margin:6px 0 0}#vnote{margin:2px 0 0;font-size:calc(13px*var(--k))}@media(max-width:560px){#vstat b{font-size:calc(15px*var(--k))}}</style>
 <section id="tonight"><div id="vseg" role="group" aria-label="视图"></div><div class="row between"><div class="row nav"><button id="prev" aria-label="前一晚">‹</button><strong id="nightName"></strong><button id="next" aria-label="后一晚">›</button></div><button id="copy">复制战报</button></div>
@@ -47,7 +52,7 @@ header{padding-bottom:0}.top{display:flex;justify-content:space-between;align-it
 <style>
 #entry{background:var(--panel)}#pick{background:var(--panel);border-radius:14px;padding:10px 14px;margin-top:12px}#wall .cut0{background:#3a4676;color:#cfd8f7;border:0;text-decoration:line-through}.chips{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}.chips button[aria-pressed=true]{background:var(--moon);border-color:var(--moon);color:var(--dark)}
 .times{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.times button{width:100%;margin-top:6px;border-radius:12px;font-size:calc(14px*var(--k))}
-.lg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:14px 0}.more{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,3fr);gap:12px;margin:14px 0}#calc{margin:0;font-weight:600}#calc:empty,#expMsg:empty{display:none}
+.lg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:14px 0}.more{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,3fr);gap:12px;margin:14px 0}#calc{margin:0;font-weight:600}#calc:empty,#phMsg:empty,#expMsg:empty{display:none}
 #mood{display:flex;gap:6px}#mood button{flex:1;padding:0;border-radius:12px;font-size:calc(14px*var(--k))}#mood [aria-pressed=true]{background:var(--moon);border-color:var(--moon);color:var(--dark)}
 details{margin-top:18px;border-top:1.5px solid var(--line);padding-top:6px}summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:600}#pv{padding-left:20px}
 #entry{padding-top:16px;padding-bottom:16px}#entry p{margin:2px 0}#hello{gap:8px}#hello button{min-height:32px;padding:2px 12px;font-size:calc(14px*var(--k))}
@@ -56,14 +61,14 @@ details{margin-top:18px;border-top:1.5px solid var(--line);padding-top:6px}summa
 @media(max-width:699px){.ent,.ent:has(#seg2:not([hidden])){grid-template-columns:1fr 1fr}.ent .nt,.ent:has(#seg2:not([hidden])) .nt{grid-column:auto}.ent input[type=time]{text-align:center;padding:5px 4px}.md{display:block;margin-top:8px}}
 </style>
 <section id="entry"><div class="row between"><h2>录入作息</h2><div id="hello" class="row" hidden><b id="meName"></b><button type="button" id="out">换人</button></div></div><p>录入<b id="nightName2"></b> 睡眠数据。早上填昨晚几点睡着、今天几点起床。</p>
-<form id="login"><div class="lg"><div><label for="name">昵称</label><input id="name" maxlength="12" autocomplete="username"></div><div><label for="pin">四位数密码</label><input id="pin" type="password" inputmode="numeric" maxlength="4" autocomplete="current-password"></div></div><button class="main" id="enter">进入</button><p id="loginMsg" role="status"></p><p>第一次填入四位数密码作为识别，用作编辑自己的数据，不要使用自己私密常用的密码。</p></form>
+<div id="join" hidden><p id="joinText"></p><button type="button" class="main" id="joinBtn">加入比赛</button><p id="joinMsg" role="status"></p></div><form id="login"><div class="lg"><div><label for="name">昵称</label><input id="name" maxlength="12" autocomplete="username"></div><div><label for="pin">四位数密码</label><input id="pin" type="password" inputmode="numeric" maxlength="4" autocomplete="current-password"></div></div><button class="main" id="enter">进入</button><p id="loginMsg" role="status"></p><p>第一次填入四位数密码作为识别，用作编辑自己的数据，不要使用自己私密常用的密码。</p></form>
 <form id="log" hidden><div class="ent">
 <div><label for="sleep">入睡</label><input type="time" id="sleep"></div>
 <div class="wk"><label for="wake">起床</label><button type="button" data-now="wake">填现在</button><input type="time" id="wake"></div>
 <div id="seg2" hidden><div><label for="sleep2">又睡着</label><input type="time" id="sleep2"></div><div><label for="wake2">又起床</label><input type="time" id="wake2"></div></div>
 <div><label for="awake">夜醒（分钟）</label><input type="number" id="awake" min="0" max="600" inputmode="numeric"></div><div class="nt"><label for="note">备注（所有人可见）</label><input id="note" maxlength="80" placeholder="比如睡前做了什么"></div></div>
 <div class="md"><label id="ml">起床后的精神</label><div id="mood" role="group" aria-labelledby="ml"></div></div>
-<div class="row act"><button class="main" id="save">保存</button><button type="button" id="seg2btn">加第二段睡眠</button><button type="button" id="del" hidden>删除这条</button><button type="button" id="undo" hidden>撤销</button><span id="exp" hidden><button type="button" id="export">导出我的记录</button></span><p id="calc" role="status"></p></div><p id="expMsg" role="status"></p></form>
+<div class="row act"><button class="main" id="save">保存</button><button type="button" id="phone" hidden>从手机读取</button><button type="button" id="seg2btn">加第二段睡眠</button><button type="button" id="del" hidden>删除这条</button><button type="button" id="undo" hidden>撤销</button><span id="exp" hidden><button type="button" id="export">导出我的记录</button></span><p id="calc" role="status"></p></div><p id="phMsg" role="status"></p><p id="expMsg" role="status"></p></form>
 </section>
 
 <style>
@@ -88,8 +93,8 @@ details{margin-top:18px;border-top:1.5px solid var(--line);padding-top:6px}summa
 
 <style>#rules{background:var(--panel)}#rules .f{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:14px 0}#tiers{max-width:520px}#tiers b{font-size:calc(19px*var(--k))}#tiers li:nth-last-child(n+2):nth-last-child(-n+4) b{color:var(--dog)}#mem,#tiers{list-style:none;padding:0}#mem li,#tiers li{display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--line);padding:6px 0}</style>
 <section id="rules"><h2>计分规则</h2><p>按入睡时间计分，以各自当地时间为准。分两段睡的，按第一段入睡算。两段加起来睡够 7.5 小时，再加 1 分，夜醒时间不算在内。未录入的晚上不计分。异常记录可由发起人剔除，剔除后不计分，也不计入徽章。同分时，平均入睡更早的排前面。</p><p>别人只能看到你在比赛日期内的记录，其他日子的只有你自己登录后能看到。</p><ul id="tiers"></ul><p id="dates"></p>
-<div id="season" hidden><details><summary>比赛日期</summary><form id="cfg"><div class="f"><div><label for="cStart">开始日期（可不填）</label><input type="date" id="cStart"></div><div><label for="cEnd">结束日期（可不填）</label><input type="date" id="cEnd"></div></div><button>保存日期</button></form></details>
-<details><summary>管理成员</summary><ul id="mem"></ul></details><p id="cfgMsg" role="status"></p></div></section>
+<div id="season" hidden><details><summary>比赛日期</summary><form id="cfg"><div id="cNameBox" hidden><label for="cName">比赛名称</label><input id="cName" maxlength="20"></div><div class="f"><div><label for="cStart">开始日期（可不填）</label><input type="date" id="cStart"></div><div><label for="cEnd">结束日期（可不填）</label><input type="date" id="cEnd"></div></div><button>保存日期</button></form></details>
+<details><summary>管理成员</summary><ul id="mem"></ul></details><p id="cfgMsg" role="status"></p></div><div id="quit" hidden style="margin-top:14px"><button type="button" id="quitBtn"></button><p id="quitMsg" role="status"></p></div></section>
 
 <script>
 {
@@ -98,6 +103,53 @@ const LANGS=['zh','en','fr'];
 const lang=(()=>{let v=new URLSearchParams(location.search).get('lang');if(!LANGS.includes(v))try{v=localStorage.getItem('earlysleep-lang')}catch(e){}if(LANGS.includes(v))return v;for(const l of navigator.languages||[navigator.language||'']){const c=l.slice(0,2).toLowerCase();if(LANGS.includes(c))return c}return'en'})();
 // 每条中文对应 [英文, 法文]
 const DICT={
+"创建自己的比赛":["Create your own contest", "Créer votre propre défi"],
+"只有拿到链接的朋友能加入，也只有成员能看到里面的内容。睡眠记录通用，只需要录一次。":["Only friends with the link can join, and only members can see what’s inside. Your sleep records count in every contest, so you log them once.", "Seuls les amis qui ont le lien peuvent participer, et seuls les membres voient le contenu. Vos notes comptent dans tous vos défis. Une seule saisie suffit."],
+"比赛名称":["Contest name", "Nom du défi"],
+"比如 宿舍早睡赛":["e.g. Roommates’ early nights", "p. ex. Dodo entre colocs"],
+"开始日期":["Start date", "Début"],
+"结束日期":["End date", "Fin"],
+"创建比赛":["Create contest", "Créer un défi"],
+"邀请码或链接":["Invite code or link", "Code ou lien d’invitation"],
+"打开":["Open", "Ouvrir"],
+"加入比赛":["Join contest", "Participer"],
+"删除比赛":["Delete contest", "Supprimer le défi"],
+"退出比赛":["Leave contest", "Quitter le défi"],
+"确认删除":["Confirm delete", "Confirmer la suppression"],
+"确认退出":["Confirm leave", "Confirmer le départ"],
+"公开比赛":["Public contest", "Défi public"],
+"邀请朋友":["Invite friends", "Inviter des amis"],
+"输入邀请码":["Enter invite code", "Code d’invitation"],
+"加入后，成员能看到你在比赛日期内的睡眠记录和备注。":["Members will see your sleep records and notes within the contest dates.", "Les membres verront vos notes de sommeil et remarques aux dates du défi."],
+"加入后，所有人都能看到你在比赛日期内的睡眠记录和备注。":["Everyone will see your sleep records and notes within the contest dates.", "Tout le monde verra vos notes de sommeil et remarques aux dates du défi."],
+"你还没有加入这个比赛。要加入，再点一次按钮。":["You haven’t joined this contest yet. To join, tap the button again.", "Vous ne participez pas encore à ce défi. Pour participer, touchez le bouton à nouveau."],
+"如果你是第一次用，说明这个昵称已经有人用了，请换一个。":["If this is your first time, the nickname is taken. Please choose another.", "Si c’est votre première fois, ce pseudo est déjà pris. Choisissez-en un autre."],
+"要用“{0}”加入“{1}”吗？现在有 {2} 人。":["Join “{1}” as “{0}”? Members so far: {2}.", "Participer à « {1} » comme « {0} » ? Membres actuels : {2}."],
+"要用“{0}”加入公开比赛吗？":["Join the public contest as “{0}”?", "Participer au défi public comme « {0} » ?"],
+"来参加“{0}”：":["Join “{0}”:", "Participez à « {0} » :"],
+"邀请链接已复制，发给朋友就能加入。":["Invite link copied. Send it to your friends.", "Lien d’invitation copié. Envoyez-le à vos amis."],
+"邀请码是 10 位字母和数字":["10 letters and digits", "10 lettres et chiffres"],
+"请填比赛名称。":["Enter a contest name.", "Entrez le nom du défi."],
+"确认创建":["Confirm", "Confirmer"],
+"还没有叫“{0}”的人。会用这个昵称和密码新建账号，再点一次按钮确认。":["No one is called “{0}” yet. A new account will be made with this nickname and PIN. Tap the button again to confirm.", "Personne ne s’appelle « {0} ». Un compte sera créé avec ce pseudo et ce NIP. Touchez le bouton à nouveau pour confirmer."],
+"删除后，成员都不能再打开这个比赛，也不能恢复。大家的账号和睡眠记录不受影响。":["Members won’t be able to open this contest again, and it can’t be restored. Accounts and sleep records are not affected.", "Les membres ne pourront plus ouvrir ce défi, et la suppression est définitive. Les comptes et les notes de sommeil ne changent pas."],
+"退出后，成员看不到你的记录。你的账号和睡眠记录还在。":["Members will no longer see your records. Your account and sleep records are kept.", "Les membres ne verront plus vos notes. Votre compte et vos notes sont conservés."],
+"比赛名称需要 1 到 20 个字。":["A contest name needs 1 to 20 characters.", "Le nom du défi doit avoir de 1 à 20 caractères."],
+"开始和结束日期都要填。":["Enter both a start date and an end date.", "Entrez une date de début et une date de fin."],
+"开始日期最早只能是创建前 7 天。":["The start date can be at most 7 days before the contest was created.", "Le début peut précéder la création d’au plus 7 jours."],
+"一个比赛最长一年。":["A contest can last one year at most.", "Un défi dure au maximum un an."],
+"找不到这个比赛，请检查链接。":["Contest not found. Please check the link.", "Défi introuvable. Vérifiez le lien."],
+"这个比赛人满了。":["This contest is full.", "Ce défi est complet."],
+"最多同时保留 10 个自己创建的比赛。":["You can keep up to 10 contests of your own at a time.", "Vous pouvez garder au plus 10 défis créés par vous."],
+"你还没有加入这个比赛。":["You haven’t joined this contest.", "Vous ne participez pas à ce défi."],
+"发起人不能退出，可以删除比赛。":["The organizer can’t leave, but can delete the contest.", "L’organisation ne peut pas quitter le défi, mais peut le supprimer."],
+"TA 还参加了别的比赛，不能在这里重设密码。":["This person is in other contests too, so the PIN can’t be reset here.", "Cette personne participe à d’autres défis. Le NIP ne peut pas être réinitialisé ici."],
+"从手机读取":["Read from phone", "Lire du téléphone"],
+"正在读取手机里的睡眠记录…":["Reading sleep data from your phone…", "Lecture des données de sommeil du téléphone…"],
+"已填入手机的记录。看一下对不对，时间可以直接改，确认后点保存。":["Filled in from your phone. Check it, change any time you like, then save.", "Rempli à partir du téléphone. Vérifiez, modifiez les heures au besoin, puis enregistrez."],
+"手机里没有这晚的睡眠记录，请手动填写。":["No sleep data for this night on your phone. Please fill it in by hand.", "Aucune donnée de sommeil pour cette nuit dans le téléphone. Remplissez à la main."],
+"没有读取睡眠的权限。可以手动填写，也可以到手机设置的“健康数据共享”里允许。":["No permission to read sleep. Fill it in by hand, or allow it under Health Connect in your phone settings.", "Lecture du sommeil non autorisée. Remplissez à la main, ou autorisez-la sous Health Connect dans les réglages."],
+"没有读取成功，请手动填写。":["Could not read the data. Please fill it in by hand.", "Lecture impossible. Remplissez à la main."],
 "23:00 及以前":["By 23:00", "23:00 ou avant"],
 "23:01 到 23:30":["23:01 to 23:30", "23:01 à 23:30"],
 "23:31 到 23:59":["23:31 to 23:59", "23:31 à 23:59"],
@@ -275,7 +327,7 @@ const DICT={
 "同一晚谁先睡着，比了 {0} 晚":["Who fell asleep first, over {0} nights", "Qui s’endort en premier, sur {0} nuits"],
 "还没有两个人都录入的晚上":["No night logged by both yet", "Aucune nuit notée par les deux"],
 "正在生成…":["Creating…", "Création en cours…"],
-"没有生成成功，请换个浏览器再试。":["That didn’t work. Try another browser.", "Échec. Essayez un autre navigateur."],
+"没有生成成功，请截图发给发起人。":["That didn’t work. Please send a screenshot to the organizer.", "Échec. Envoyez une capture d’écran à l’organisation."],
 "还没有徽章。录入第一晚就能拿到“第一颗星”。":["No badges yet. Log your first night to get “First Star”.", "Aucun badge. Notez votre première nuit pour obtenir « Première étoile »."],
 "当地还没到这一晚，不能录入。":["This night hasn’t come yet, so it can’t be logged.", "Cette nuit n’est pas encore arrivée."],
 "获得徽章：{0}。":[" New badge: {0}.", " Nouveau badge : {0}."],
@@ -430,24 +482,32 @@ const nm=s=>{const d=parse(s),w=WD[d.getDay()],m=MO[d.getMonth()],n=d.getDate();
 const T=/^([01]\d|2[0-3]):[0-5]\d$/,ab=t=>T.test(t||'')?((+t.slice(0,2)*60+ +t.slice(3))-720+1440)%1440:null; // 从中午 12 点起算的分钟数
 const clock=m=>{m=(Math.round(m)+720)%1440;return p2(m/60|0)+':'+p2(m%60)},dur=m=>{m=Math.round(m);return lang==='zh'?tr`${m/60|0}小时${p2(m%60)}分`:lang==='fr'?`${m/60|0} h ${p2(m%60)}`:`${m/60|0}h ${p2(m%60)}m`},sg=n=>n>0?'+'+n:''+n;
 const MOOD=[tr('很累'),tr('较累'),tr('一般'),tr('不错'),tr('很好')];
+// 正在看的比赛。空的是公开比赛，其余是朋友自建的比赛
+const Q=new URLSearchParams(location.search),ROOM=/^[a-z0-9]{10}$/.test(Q.get('r')||'')?Q.get('r'):'';
+const roomUrl=id=>location.origin+location.pathname+'?r='+(id||'main')+(Q.get('lang')?'&lang='+lang:'');
+// acct 是登录的账号，me 是账号在这个比赛里的成员身份，还没加入时 me 是空的
+let acct=null,need=false,room=null,rooms=[],inMain=false,roomN=0;
 let me=null,players=[],logs=new Map(),cfg={},loaded=false,night=curNight(),pid='',mood=0,dirty=false,range='7',page=0,undo=null,busy=false;
-try{me=JSON.parse(localStorage.getItem('earlysleep-me'))}catch(e){}
+try{me=acct=JSON.parse(localStorage.getItem('earlysleep-me'))}catch(e){}
+// 安卓 App 每次从首页打开，直接回到上次的比赛
+try{const l=localStorage.getItem('earlysleep-room');if(window.EarlySleepApp&&!Q.get('r')&&/^[a-z0-9]{10}$/.test(l||''))location.replace(roomUrl(l))}catch(e){}
 pid=me?.id||'';
 const key=(p,d)=>p+'_'+d,active=()=>players.filter(p=>!p.gone);
 // 所有人里走得最快的那一晚
 const lastNight=()=>active().reduce((a,p)=>{const n=curNight(p.tz||myTz);return n>a?n:a},curNight()),tzOf=i=>players.find(p=>p.id===i)?.tz||myTz;
 const say=t=>{$('status').textContent=t;$('status').hidden=!t};
-const keep=()=>{try{me?localStorage.setItem('earlysleep-me',JSON.stringify(me)):localStorage.removeItem('earlysleep-me')}catch(e){}};
+const keep=()=>{try{acct?localStorage.setItem('earlysleep-me',JSON.stringify(acct)):localStorage.removeItem('earlysleep-me')}catch(e){}};
 
 async function api(q){
-  let r;try{r=await fetch(API,q?{method:'POST',headers:{'content-type':'text/plain'},body:JSON.stringify(q)}:{})}catch(e){throw Error(tr('连不上数据服务，请检查网络后再试。'))}
+  let r;try{r=await fetch(API+(q||!ROOM?'':'?r='+ROOM),q?{method:'POST',headers:{'content-type':'text/plain'},body:JSON.stringify({r:ROOM,...q})}:{})}catch(e){throw Error(tr('连不上数据服务，请检查网络后再试。'))}
   const j=await r.json().catch(()=>({error:SERVERR}));if(j.error){const er=Error(tr(j.error));er.zh=j.error;throw er}
-  if(!j.players)return j;
-  players=j.players;logs=new Map(j.logs.map(l=>[key(l.p,l.date),l]));cfg=j.config||{};loaded=true;say('');
-  if(me){const p=players.find(p=>p.id===me.id);if(!p||!p.claimed){me=null;pid='';keep()}else me.admin=!!p.admin}
+  if(!j.players&&!j.need)return j;
+  need=!!j.need;room=j.room||null;roomN=j.n||0;if(j.rooms){rooms=j.rooms;inMain=j.inMain}
+  players=j.players||[];logs=new Map((j.logs||[]).map(l=>[key(l.p,l.date),l]));cfg=j.config||{};loaded=true;say('');
+  if(acct){const p=!need&&players.find(p=>p.id===acct.id);if(p&&p.claimed){me={...acct,admin:!!p.admin};pid=me.id}else{me=null;pid='';if(p){acct=null;keep()}}}
   draw();return j;
 }
-const act=q=>api({...q,id:me.id,pin:me.pin,tz:myTz});
+const act=q=>api({...q,id:acct.id,pin:acct.pin,tz:myTz});
 
 function calc(l){
   const s1=ab(l.sleep);let w1=ab(l.wake),s2=ab(l.sleep2),w2=ab(l.wake2);
@@ -531,7 +591,7 @@ const vtip=e=>{
 };
 $('vsvg').onclick=vtip;$('vsvg').onpointermove=vtip;
 function drawNight(){drawDay();$('prev').disabled=false;drawTrend()}
-function draw(){drawNight();drawWho();drawRank();drawPk();drawPast();drawHonour();drawGrid();drawRules()}
+function draw(){drawRooms();drawNight();drawWho();drawRank();drawPk();drawPast();drawHonour();drawGrid();drawRules()}
 function drawDay(){
   $('nightName').textContent=nm(night);$('nightName2').textContent=lang==='zh'?nm(night).replace(/^\d+月/,''):nm(night);$('next').disabled=night>=lastNight();
   const ps=active();
@@ -549,7 +609,7 @@ function drawDay(){
     return`<div class="sl"><div><b>${esc(p.name)}${l?.x?' '+tr('已剔除'):c&&c.pt!==null?` ${sg(c.pt)}${c.dog?' '+tr('狗'):''}`:''} ${away}</b><span class="soft">${esc(t)}</span></div><div class="track">${bars}<i class="cut" style="left:${x(ab(CUT))}"></i></div></div>`}).join('')+'<p class="soft">'+tr('白线是 0:30，人狗分界线。时间以所在地为准。')+'</p>';
 }
 function drawWho(){
-  $('login').hidden=!!me;$('gridTip').textContent=tr('点格子可以查看，点自己的格子可以修改。')+(me?.admin?tr('你是发起人，点别人的格子可以剔除异常记录。'):'');$('log').hidden=!me;$('hello').hidden=!me;$('season').hidden=!me?.admin;
+  $('login').hidden=!!acct;$('join').hidden=!acct||!!me||!need;$('gridTip').textContent=tr('点格子可以查看，点自己的格子可以修改。')+(me?.admin?tr('你是发起人，点别人的格子可以剔除异常记录。'):'');$('log').hidden=!me;$('hello').hidden=!acct;if(acct)$('meName').textContent=acct.name;$('season').hidden=!me?.admin;$('cNameBox').hidden=!room;$('quit').hidden=!room||!me;quitAsk=false;$('quitBtn').textContent=me?.admin?tr('删除比赛'):tr('退出比赛');
   if(!me)return;
   $('meName').textContent=me.name+(me.admin?tr('（发起人）'):'');
   pid=me.id;
@@ -558,7 +618,7 @@ function drawWho(){
 const form=()=>({date:night,sleep:$('sleep').value,wake:$('wake').value,sleep2:$('seg2').hidden?'':$('sleep2').value,wake2:$('seg2').hidden?'':$('wake2').value,awake:+$('awake').value||0,note:$('note').value.trim(),mood});
 function show2(on){$('seg2').hidden=!on;$('seg2btn').textContent=on?tr('去掉第二段'):tr('加第二段睡眠')}
 function fill(l={}){for(const k of['sleep','wake','sleep2','wake2','note'])$(k).value=l[k]||'';show2(!!l.sleep2);$('awake').value=l.awake||'';mood=l.mood||0;drawMood();preview()}
-function load(){dirty=false;const l=logs.get(key(pid,night));fill(l);if(l?.x)$('calc').textContent=tr('这晚已被发起人剔除，不计入比赛。')}
+function load(){dirty=false;$('phMsg').textContent='';const l=logs.get(key(pid,night));fill(l);if(l?.x)$('calc').textContent=tr('这晚已被发起人剔除，不计入比赛。')}
 function drawMood(){$('mood').innerHTML=MOOD.map((m,i)=>`<button type="button" data-m="${i+1}" aria-pressed="${mood===i+1}">${m}</button>`).join('')}
 function preview(){
   const l=form(),c=calc(l);if(!l.sleep&&!l.wake){$('calc').textContent='';return}
@@ -606,7 +666,7 @@ function drawRules(){
   $('dates').textContent=me?.admin&&!cfg.start&&!cfg.end?tr('还没有设比赛日期，所有记录都会公开。'):'';$('when').textContent=cfg.start||cfg.end?tr`比赛日期：${cfg.start?nm(cfg.start):tr('不限')} 到 ${cfg.end?nm(cfg.end):tr('不限')}`:'';
   $('mem').innerHTML=!me?.admin?'':players.filter(p=>p.id!==me.id).map(p=>`<li><span>${esc(p.name)}${p.gone?tr('（已移出）'):p.claimed?'':tr('（未设密码）')}</span><span class="row">${p.claimed&&!p.gone?`<button data-x="reset" data-g="${esc(p.id)}">${tr('重设密码')}</button>`:''}<button data-x="gone" data-g="${esc(p.id)}">${p.gone?tr('恢复'):tr('移出')}</button></span></li>`).join('')||'<li>'+tr('还没有其他成员。')+'</li>';
 }
-function fillCfg(){$('cStart').value=cfg.start||'';$('cEnd').value=cfg.end||''}
+function fillCfg(){$('cName').value=room?.name||'';$('cStart').value=cfg.start||'';$('cEnd').value=cfg.end||''}
 function go(d,p){if(d)night=d;if(p)pid=p;undo=null;$('undo').hidden=true;$('report').hidden=true;drawNight();drawWho();load();}
 
 let ask=false;
@@ -616,12 +676,13 @@ $('login').onsubmit=async e=>{
   e.preventDefault();const name=$('name').value.trim(),pin=$('pin').value;
   if(!name||!/^\d{4}$/.test(pin)){$('loginMsg').textContent=tr('请填昵称和四位数字密码。');return}
   $('enter').disabled=true;
-  try{const j=await api({a:'login',name,pin,create:ask,tz:myTz});
-    if(j.isNew){ask=true;$('enter').textContent=tr('新加入');$('loginMsg').textContent=tr`还没有叫“${name}”的人。确认新加入，再点一次按钮。`}
-    else{me={...j.me,pin};pid=me.id;keep();askReset();$('pin').value='';$('loginMsg').textContent='';draw();fillCfg();load()}}
-  catch(x){$('loginMsg').textContent=x.message}$('enter').disabled=false;
+  try{const j=await api({a:'login',name,pin,create:ask,join:ask,tz:myTz});
+    if(j.isNew){ask=true;$('enter').textContent=tr('新加入');$('loginMsg').textContent=tr`还没有叫“${name}”的人。确认新加入，再点一次按钮。`+(room?SP+SEEN():'')}
+    else if(j.join){ask=true;$('enter').textContent=tr('加入比赛');$('loginMsg').textContent=tr('你还没有加入这个比赛。要加入，再点一次按钮。')+SP+SEEN()}
+    else{acct={...j.me,pin};me={...acct};pid=me.id;need=false;keep();askReset();$('pin').value='';$('loginMsg').textContent='';draw();fillCfg();load()}}
+  catch(x){$('loginMsg').textContent=x.message+pinHint(x)}$('enter').disabled=false;
 };
-$('out').onclick=()=>{me=null;pid='';keep();fill();dirty=false;logs=new Map([...logs].filter(([,l])=>inSeason(l.date)));draw();refresh()};
+$('out').onclick=()=>{me=acct=null;rooms=[];inMain=false;if(ROOM){players=[];logs=new Map();need=true}pid='';keep();fill();dirty=false;logs=new Map([...logs].filter(([,l])=>inSeason(l.date)));draw();refresh()};
 $('prev').onclick=()=>{if(mode()==='d')go(shift(night,-1));else{vo++;drawNight()}};$('next').onclick=()=>{if(mode()==='d')go(shift(night,1));else{vo--;drawNight()}};
 $('grid').onclick=e=>{const b=e.target.closest('[data-d]');if(!b)return;const{p,d}=b.dataset;
   if(p===me?.id){sel=null;drawPick();vr='d';go(d,p);$('entry').scrollIntoView()}else{sel={p,d};drawPick()}};
@@ -632,8 +693,94 @@ $('mood').onclick=e=>{const b=e.target.closest('[data-m]');if(b){mood=mood===+b.
 $('log').oninput=()=>{dirty=true;preview()};
 $('log').onclick=e=>{const k=e.target.dataset?.now;if(k){$(k).value=zoned(tzOf(pid)).t;dirty=true;preview()}};
 $('seg2btn').onclick=()=>{const on=$('seg2').hidden;show2(on);if(!on)$('sleep2').value=$('wake2').value='';dirty=true;preview()};
+// 从手机读取睡眠：只在安卓 App 里可用。读到的内容只填进表格，由本人检查、修改后保存
+const APP=window.EarlySleepApp;let phReq=null;
+try{$('phone').hidden=!(APP&&APP.canReadSleep&&APP.canReadSleep())}catch(e){}
+function phoneNight(list,from,to){
+  const min=6e4,G=new Map();
+  for(const x of list){
+    const st=(x.st||[]).filter(z=>z[2]>z[1]).sort((a,b)=>a[1]-b[1]),on=st.filter(z=>[2,4,5,6].includes(z[0]));
+    let a=x.s,b=x.e,w=0;if(on.length){a=on[0][1];b=Math.max(...on.map(z=>z[2]));for(const z of st)if([1,3,7].includes(z[0]))w+=Math.max(0,Math.min(z[2],b)-Math.max(z[1],a))}
+    if(a<from||a>=to||b<=a)continue;const g=G.get(x.p)||[];g.push({a,b,w});G.set(x.p,g)}
+  // 几个软件都写了同一晚时，用睡眠总时长最长的那一个
+  let best=[],top=0;
+  for(const g of G.values()){
+    g.sort((x,y)=>x.a-y.a);const o=[];for(const x of g){const l=o[o.length-1];if(l&&x.a<l.b){l.b=Math.max(l.b,x.b);l.w=Math.max(l.w,x.w)}else o.push({...x})}
+    const t=o.reduce((n,x)=>n+x.b-x.a-x.w,0);if(t>top){top=t;best=o}}
+  // 有正常睡眠时，略去不到一小时的小睡。间隔不到一小时的并成一段，间隔算夜醒。最多保留两段
+  if(best.some(x=>x.b-x.a>=60*min))best=best.filter(x=>x.b-x.a>=60*min);
+  for(;;){let k=-1,m=1/0;for(let i=1;i<best.length;i++){const d=best[i].a-best[i-1].b;if(d<m){m=d;k=i}}
+    if(k<0||m>=60*min&&best.length<=2)break;const x=best[k-1],y=best[k];best.splice(k-1,2,{a:x.a,b:y.b,w:x.w+y.w+m})}
+  if(!best.length)return null;
+  const T=v=>{const d=new Date(Math.round(v/min)*min);return p2(d.getHours())+':'+p2(d.getMinutes())},[x,y]=best;
+  return{sleep:T(x.a),wake:T(x.b),sleep2:y?T(y.a):'',wake2:y?T(y.b):'',awake:Math.min(600,Math.round(best.reduce((n,z)=>n+z.w,0)/min))};
+}
+window.onPhoneSleep=j=>{
+  const q=phReq;phReq=null;$('phone').disabled=false;if(!q||q.night!==night||q.pid!==pid)return;
+  const n=j.err?null:phoneNight(j.list||[],q.from,q.to);
+  if(n){for(const k of['sleep','wake','sleep2','wake2'])$(k).value=n[k];$('awake').value=n.awake||'';show2(!!n.sleep2);dirty=true;preview()}
+  $('phMsg').textContent=n?tr('已填入手机的记录。看一下对不对，时间可以直接改，确认后点保存。'):j.err==='denied'?tr('没有读取睡眠的权限。可以手动填写，也可以到手机设置的“健康数据共享”里允许。'):j.err?tr('没有读取成功，请手动填写。'):tr('手机里没有这晚的睡眠记录，请手动填写。');
+};
+$('phone').onclick=()=>{
+  if(phReq)return;const d=parse(night),from=d.setHours(18,0,0,0),to=parse(shift(night,1)).setHours(18,0,0,0);
+  phReq={night,pid,from,to};$('phone').disabled=true;$('phMsg').textContent=tr('正在读取手机里的睡眠记录…');
+  try{APP.readSleep(String(from),String(to))}catch(e){window.onPhoneSleep({err:'fail'})}
+};
+// 朋友自建的比赛：切换、创建、加入、邀请、退出
+let quitAsk=false,mkAsk=false;
+const SP=ZH?'':' ',SEEN=()=>room?tr('加入后，成员能看到你在比赛日期内的睡眠记录和备注。'):tr('加入后，所有人都能看到你在比赛日期内的睡眠记录和备注。');
+const pinHint=x=>x.zh==='密码不对。'?SP+tr('如果你是第一次用，说明这个昵称已经有人用了，请换一个。'):'';
+function drawRooms(){
+  if(me&&loaded&&!need)try{localStorage.setItem('earlysleep-room',ROOM||'main')}catch(e){}
+  document.querySelector('#entry h2').textContent=need&&room?tr('加入比赛'):tr('录入作息');
+  const n=room?room.name:tr('早睡比赛');document.querySelector('h1').textContent=n;document.title=n;document.body.classList.toggle('gate',!!ROOM&&need);
+  const L=[...(inMain?[['',tr('公开比赛')]]:[]),...rooms.map(x=>[x.id,x.name])];
+  $('rooms').innerHTML=(acct?L.map(([id,t])=>`<a href="${esc(roomUrl(id))}"${id===ROOM?' aria-current="page"':''}>${esc(t)}</a>`).join(''):'')+(room&&me?`<button type="button" class="inv" data-rm="invite">${tr('邀请朋友')}</button>`:'')+`<button type="button" data-rm="make">${tr('创建比赛')}</button><button type="button" data-rm="code">${tr('输入邀请码')}</button><p id="roomMsg" role="status" style="flex-basis:100%;margin:2px 0;overflow-wrap:anywhere"></p>`;
+  $('mkWho').hidden=!!acct;
+  if(acct&&need)$('joinText').textContent=(room?tr`要用“${acct.name}”加入“${room.name}”吗？现在有 ${roomN} 人。`:tr`要用“${acct.name}”加入公开比赛吗？`)+SP+SEEN();
+}
+$('rooms').onclick=async e=>{
+  const k=e.target.dataset?.rm;if(!k)return;
+  if(k==='invite'){
+    const t=tr`来参加“${room.name}”：`+SP+location.origin+location.pathname+'?r='+ROOM;
+    try{await navigator.clipboard.writeText(t);$('roomMsg').textContent=tr('邀请链接已复制，发给朋友就能加入。')}catch(x){$('roomMsg').textContent=t}return}
+  const a=k==='make'?'make':'codeBox',b=k==='make'?'codeBox':'make',show=$(a).hidden;$(b).hidden=true;$(a).hidden=!show;if(!show)return;
+  if(k==='make'&&!$('rStart').value){const d=zoned(myTz).date;$('rStart').value=d;$('rEnd').value=shift(d,6)}
+  $(a).scrollIntoView({block:'nearest'});
+};
+$('codeForm').onsubmit=e=>{e.preventDefault();const v=$('code').value.trim().toLowerCase(),m=v.match(/[?&]r=([a-z0-9]{10})\b/)||v.match(/^([a-z0-9]{10})$/);if(m)location.href=roomUrl(m[1]);else{$('code').value='';$('code').placeholder=tr('邀请码是 10 位字母和数字')}};
+$('rNick').oninput=$('rPin').oninput=()=>{mkAsk=false;$('mkRoomBtn').textContent=tr('创建比赛')};
+$('mkRoom').onsubmit=async e=>{
+  e.preventDefault();const say=t=>$('mkRoomMsg').textContent=t,name=$('rNick').value.trim(),pin=$('rPin').value;
+  if(!$('rName').value.trim()){say(tr('请填比赛名称。'));return}
+  if(!acct&&(!name||!/^\d{4}$/.test(pin))){say(tr('请填昵称和四位数字密码。'));return}
+  $('mkRoomBtn').disabled=true;say('');
+  try{
+    if(!acct){const j=await api({a:'login',r:'new',name,pin,create:mkAsk,tz:myTz});
+      if(j.isNew){mkAsk=true;$('mkRoomBtn').textContent=tr('确认创建');say(tr`还没有叫“${name}”的人。会用这个昵称和密码新建账号，再点一次按钮确认。`);$('mkRoomBtn').disabled=false;return}
+      acct={...j.me,pin};keep()}
+    const j=await api({a:'room',r:'new',id:acct.id,pin:acct.pin,tz:myTz,name:$('rName').value,start:$('rStart').value,end:$('rEnd').value});
+    location.href=roomUrl(j.made);
+  }catch(x){say(x.message+pinHint(x))}$('mkRoomBtn').disabled=false;
+};
+$('joinBtn').onclick=async()=>{$('joinBtn').disabled=true;try{await act({a:'join'});fillCfg();load();$('joinMsg').textContent=''}catch(x){$('joinMsg').textContent=x.message}$('joinBtn').disabled=false};
+$('quitBtn').onclick=async()=>{
+  const own=me?.admin;if(!quitAsk){quitAsk=true;$('quitBtn').textContent=own?tr('确认删除'):tr('确认退出');$('quitMsg').textContent=own?tr('删除后，成员都不能再打开这个比赛，也不能恢复。大家的账号和睡眠记录不受影响。'):tr('退出后，成员看不到你的记录。你的账号和睡眠记录还在。');return}
+  $('quitBtn').disabled=true;try{await act({a:own?'drop':'leave'});try{localStorage.removeItem('earlysleep-room')}catch(e){}location.href=roomUrl('')}catch(x){$('quitMsg').textContent=x.message}$('quitBtn').disabled=false;
+};
 // 把自己的徽章画成一张图片
-const pic=svg=>new Promise((ok,no)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=no;i.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg.replace('<svg ','<svg xmlns="http://www.w3.org/2000/svg" '))});
+const loadImg=src=>new Promise((ok,no)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=()=>no(Error('image'));i.src=src});
+const pic=svg=>{const t=svg.replace('<svg ','<svg xmlns="http://www.w3.org/2000/svg" ');return loadImg('data:image/svg+xml;charset=utf-8,'+encodeURIComponent(t)).catch(()=>loadImg('data:image/svg+xml;base64,'+btoa(unescape(encodeURIComponent(t)))))};
+// 圆角矩形。旧手机的网页组件没有 roundRect，所以自己画
+const roundBox=(x,a,b,w,h,r)=>{r=Math.min(r,w/2,h/2);x.moveTo(a+r,b);x.arcTo(a+w,b,a+w,b+h,r);x.arcTo(a+w,b+h,a,b+h,r);x.arcTo(a,b+h,a,b,r);x.arcTo(a,b,a+w,b,r);x.closePath()};
+// 把画布放进图片和下载链接。blob 地址用不了时改用 data 地址
+async function showPic(c,img,dl){
+  let b=null,u='';try{b=await new Promise(r=>c.toBlob(r,'image/png'))}catch(e){}
+  if(b)try{u=URL.createObjectURL(b);await loadImg(u)}catch(e){u=''}
+  if(!u){u=c.toDataURL('image/png');await loadImg(u)}
+  if(/^blob:/.test(img.src))URL.revokeObjectURL(img.src);img.src=dl.href=u;
+}
+const failText=e=>tr('没有生成成功，请截图发给发起人。')+' ['+((e&&e.message)||e||'?')+' / '+((navigator.userAgent.match(/(Chrome|Version|Firefox)\/[\d.]+/)||['?'])[0])+']';
 async function badgeImage(){
   const h=honour(me.id),M=h.medals,W=1080,cw=300,ch=350,gap=30,mx=60,top=430,rows=Math.ceil(M.length/3),H=top+rows*(ch+gap)+110;
   const ttl=TTL,txt='"PingFang SC","Noto Sans SC","Microsoft YaHei",sans-serif';
@@ -644,18 +791,18 @@ async function badgeImage(){
   const dog=document.querySelector('header svg').cloneNode(true);dog.setAttribute('width',500);dog.setAttribute('height',240);x.drawImage(await pic(dog.outerHTML),W-mx-440,40,440,211);
   x.fillStyle='#f3f6ff';x.textBaseline='alphabetic';let fs=76;do{x.font=`${TW}${fs}px ${ttl}`;fs-=4}while(x.measureText(me.name).width>500&&fs>28);x.fillText(me.name,mx,150);
   x.font=`${TW}52px ${ttl}`;x.fillText(tr('的睡眠徽章'),mx,225);
-  x.font=`34px ${txt}`;const pw=x.measureText(h.title).width+48;x.fillStyle='#ffedae';x.beginPath();x.roundRect(mx,290,pw,62,31);x.fill();x.fillStyle='#0a1538';x.fillText(h.title,mx+24,333);
+  x.font=`34px ${txt}`;const pw=x.measureText(h.title).width+48;x.fillStyle='#ffedae';x.beginPath();roundBox(x,mx,290,pw,62,31);x.fill();x.fillStyle='#0a1538';x.fillText(h.title,mx+24,333);
   x.fillStyle='#b6c3ec';x.font=`30px ${txt}`;x.fillText(tr`累计 ${h.n} 晚没熬夜，拿到 ${M.length} 枚徽章`,mx+pw+26,332,W-mx*2-pw-26);
   const wrap=(t,max)=>{const o=[''];for(const w of t.match(lang==='zh'?/[\d:]+|[^\d:]/g:/\S+\s*/g)){const l=o.length-1;if(x.measureText(o[l]+w).width>max&&!/[，。、]/.test(w))o.push(w.trimStart());else o[l]+=w}return o};
   for(let i=0;i<M.length;i++){const m=M[i],row=i/3|0,inRow=Math.min(3,M.length-row*3),x0=(W-inRow*cw-(inRow-1)*gap)/2+(i%3)*(cw+gap),y0=top+row*(ch+gap),cx=x0+cw/2;
-    x.fillStyle='rgba(6,13,39,.78)';x.beginPath();x.roundRect(x0,y0,cw,ch,28);x.fill();
+    x.fillStyle='rgba(6,13,39,.78)';x.beginPath();roundBox(x,x0,y0,cw,ch,28);x.fill();
     x.drawImage(await pic(medalSvg(m).replace('<svg ','<svg width="320" height="320" ')),cx-75,y0+26,150,150);
     x.textAlign='center';x.fillStyle='#f3f6ff';{let z=40;do{x.font=`${TW}${z-=2}px ${ttl}`}while(x.measureText(m[0]).width>cw-30&&z>18)}x.fillText(m[0],cx,y0+228);x.fillStyle='#b6c3ec';x.font=`25px ${txt}`;wrap(m[1],cw-44).forEach((l,j)=>x.fillText(l,cx,y0+268+j*33));x.textAlign='left'}
   x.fillStyle='#b6c3ec';x.font=`28px ${txt}`;x.textAlign='center';x.fillText(tr`早睡比赛，熬夜是狗  ${zoned(myTz).date.replace(/-/g,'.')}`,W/2,H-50);
-  return new Promise(r=>c.toBlob(r,'image/png'));
+  return c;
 }
 // 一对一 PK
-let pkId='',pkUrl='',pkRun=0;
+let pkId='',pkRun=0;
 const FACE={
  h:'<path d="M30 118C26 66 58 44 100 44s74 22 70 74c-2 18-6 30-12 38H42c-6-8-10-20-12-38z" fill="#4a3128"/><circle cx="100" cy="116" r="62" fill="#ffd9b8"/><path d="M38 114c0-20 6-32 14-38h96c8 6 14 18 14 38-8-4-14-10-18-18-10 8-22 10-32 4-8 8-26 10-38 0-8 10-22 12-36 14z" fill="#4a3128"/><path d="M32 82C32 40 62 16 104 16c40 0 72 14 80 48l-14 6c-6-14-14-22-24-26 12 12 20 24 22 38z" fill="#5b7be0"/><path d="M146 44c10 4 18 12 24 26l14-6c-4-17-14-29-28-37z" fill="#4a68c8"/><circle cx="178" cy="76" r="14" fill="#ffedae"/><rect x="24" y="74" width="150" height="24" rx="12" fill="#ffedae"/>',
  e:'<path d="M34 124C24 62 58 34 100 34s76 28 66 90c-2 14-6 24-12 32H46c-6-8-10-18-12-32z" fill="#4a3128"/><circle cx="100" cy="114" r="62" fill="#ffd9b8"/><path d="M36 116C32 66 62 38 100 38s68 28 64 78c-10-4-18-14-22-28-12 10-28 12-40 4-4 8-10 12-18 14 2-6 2-10 2-14-12 14-28 22-50 24z" fill="#4a3128"/><path d="M50 50C16 48 4 96 20 134c18 4 36-22 40-54zM150 50c34-2 46 46 30 84-18 4-36-22-40-54z" fill="#d9603c"/><path d="M44 66C26 68 20 96 26 118c10-2 20-20 24-42zM156 66c18 2 24 30 18 52-10-2-20-20-24-42z" fill="#f59a7c"/><ellipse cx="100" cy="134" rx="9" ry="6" fill="#0a1538"/>',
@@ -676,7 +823,7 @@ async function pkImage(id){
   const o=active().find(p=>p.id===id),N=[me.name,o.name],q=pkData(id),rows=q.R.slice(-10),W=1080,top=1150,H=top+rows.length*76+130;
   const ttl=TTL,txt='"PingFang SC","Noto Sans SC","Microsoft YaHei",sans-serif',line=pkLine(q.P[0].k,q.P[1].k),end=q.P[0].k==='h'?tr('稳稳当人，明晚继续'):tr('当狗也行，明晚再来');
   try{await Promise.race([document.fonts.load(FNT,N.join('')+line+end+PKG),new Promise(r=>setTimeout(r,4000))])}catch(e){}
-  const c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d'),T=(t,px,py,f,col,mw=970)=>{x.font=f;const k=mw/x.measureText(t).width;if(k<1)x.font=f.replace(/(\d+)px/,(_,n)=>Math.floor(n*k)+'px');x.fillStyle=col;x.textAlign='center';x.fillText(t,px,py)},box=(a,b,cw,h,rr,col)=>{x.fillStyle=col;x.beginPath();x.roundRect(a,b,cw,h,rr);x.fill()};
+  const c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d'),T=(t,px,py,f,col,mw=970)=>{x.font=f;const k=mw/x.measureText(t).width;if(k<1)x.font=f.replace(/(\d+)px/,(_,n)=>Math.floor(n*k)+'px');x.fillStyle=col;x.textAlign='center';x.fillText(t,px,py)},box=(a,b,cw,h,rr,col)=>{x.fillStyle=col;x.beginPath();roundBox(x,a,b,cw,h,rr);x.fill()};
   const g=x.createLinearGradient(0,0,W*.4,H);g.addColorStop(0,'#0a1538');g.addColorStop(.5,'#2a4099');g.addColorStop(1,'#0a1538');x.fillStyle=g;x.fillRect(0,0,W,H);
   let sd=11;const rnd=()=>(sd=sd*16807%2147483647)/2147483647;x.fillStyle='#fff';for(let i=0;i<H/9;i++){x.globalAlpha=.25+rnd()*.7;x.beginPath();x.arc(rnd()*W,rnd()*H,.8+rnd()*2,0,7);x.fill()}x.globalAlpha=1;
   T(tr('早睡 PK'),W/2,120,`${TW}88px ${ttl}`,'#f3f6ff');T(tr`${md(q.lo)} 到 ${md(q.hi)}`,W/2,172,`30px ${txt}`,'#b6c3ec');
@@ -695,7 +842,7 @@ async function pkImage(id){
     for(const i of[0,1]){const k=z.c[i],sx=i?1:-1,win=k&&z.c[1-i]&&k.s<z.c[1-i].s;if(!k){T(tr('未录入'),W/2+sx*230,y+43,`28px ${txt}`,'#7f8fc4');continue}
       T(clock(k.s),W/2+sx*200,y+45,`${win?700:400} 34px ${txt}`,win?'#ffedae':'#f3f6ff');box(W/2+sx*340-28,y+7,56,52,14,k.dog?'#ff8262':'#ffedae');T(k.dog?DOG:MAN,W/2+sx*340,y+46,`${TW}38px ${ttl}`,'#0a1538')}});
   T(end,W/2,H-72,`${TW}36px ${ttl}`,'#f3f6ff');T('earlysleep.cc.cd',W/2,H-30,`26px ${txt}`,'#b6c3ec');
-  return new Promise(r=>c.toBlob(r,'image/png'));
+  return c;
 }
 function drawPk(){
   const O=me?active().filter(p=>p.id!==me.id):[];$('pk').hidden=!O.length;
@@ -704,21 +851,20 @@ function drawPk(){
 }
 async function runPk(id){
   if(!me)return;pkId=id;const n=++pkRun;drawPk();$('pkOut').hidden=true;$('pkMsg').textContent=tr('正在生成…');
-  try{const b=await pkImage(id);if(n!==pkRun)return;if(!b)throw 0;if(pkUrl)URL.revokeObjectURL(pkUrl);pkUrl=URL.createObjectURL(b);$('pkImg').src=$('pkDl').href=pkUrl;$('pkOut').hidden=false;$('pkMsg').textContent=''}
-  catch(e){if(n===pkRun)$('pkMsg').textContent=tr('没有生成成功，请换个浏览器再试。')}
+  try{const c=await pkImage(id);if(n!==pkRun)return;await showPic(c,$('pkImg'),$('pkDl'));if(n!==pkRun)return;$('pkOut').hidden=false;$('pkMsg').textContent=''}
+  catch(e){if(n===pkRun)$('pkMsg').textContent=failText(e)}
 }
 $('pkWho').onclick=e=>{const b=e.target.closest('[data-pk]');if(b)runPk(b.dataset.pk)};
 $('rank').onclick=e=>{const b=e.target.closest('[data-pk]');if(b){$('pk').scrollIntoView({behavior:'smooth'});runPk(b.dataset.pk)}};
-let mkUrl='';
 $('mk').onclick=async()=>{
   if(!me)return;if(!honour(me.id).medals.length){$('mkMsg').textContent=tr('还没有徽章。录入第一晚就能拿到“第一颗星”。');return}
   $('mk').disabled=true;$('mkMsg').textContent=tr('正在生成…');
-  try{const b=await badgeImage();if(!b)throw 0;if(mkUrl)URL.revokeObjectURL(mkUrl);mkUrl=URL.createObjectURL(b);$('mkImg').src=$('mkDl').href=mkUrl;$('out2').hidden=false;$('mkMsg').textContent=''}
-  catch(e){$('mkMsg').textContent=tr('没有生成成功，请换个浏览器再试。')}
+  try{await showPic(await badgeImage(),$('mkImg'),$('mkDl'));$('out2').hidden=false;$('mkMsg').textContent=''}
+  catch(e){$('mkMsg').textContent=failText(e)}
   $('mk').disabled=false;
 };
 async function guard(fn){if(busy)return;busy=true;$('save').disabled=true;try{await fn()}catch(x){$('calc').textContent=x.message}busy=false;$('save').disabled=false}
-$('log').onsubmit=e=>{e.preventDefault();const l=form(),er=night>curNight(tzOf(pid))?tr('当地还没到这一晚，不能录入。'):check(l);if(er){$('calc').textContent=er;return}
+$('log').onsubmit=e=>{e.preventDefault();$('phMsg').textContent='';const l=form(),er=night>curNight(tzOf(pid))?tr('当地还没到这一晚，不能录入。'):check(l);if(er){$('calc').textContent=er;return}
   guard(async()=>{const k=key(pid,night);const h0=honour(pid);await act({a:'save',p:pid,log:l});const h1=honour(pid),got=h1.medals.filter(m=>!h0.medals.includes(m)).map(m=>m[0]);if(k===key(pid,night)){dirty=false;$('calc').textContent=l.sleep?tr`已保存，这晚 ${sg(calc(l).pt)} 分${extra(calc(l))}。${got.length?tr`获得徽章：${got.join(tr('、'))}。`:''}${h1.i>h0.i?tr`升为“${h1.title}”！`:''}`:tr('已保存，记得补上入睡时间。')}})};
 $('del').onclick=()=>guard(async()=>{const l=logs.get(key(pid,night)),p=pid;if(!l)return;await act({a:'del',p,date:l.date});undo={p,l};fill();dirty=false;$('undo').hidden=false;$('calc').textContent=tr('已删除。')});
 $('undo').onclick=()=>guard(async()=>{if(!undo)return;const{p,l}=undo;await act({a:'save',p,log:l});undo=null;$('undo').hidden=true;fill(l);$('calc').textContent=tr('已恢复。')});
@@ -733,21 +879,21 @@ $('export').onclick=async()=>{
   const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+csv],{type:'text/csv;charset=utf-8'}));a.download=tr`我的睡眠记录_${zoned(myTz).date}.csv`;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),60000);
   $('expMsg').textContent=tr`已导出 ${L.length} 晚的记录，可以用 Excel 打开。日期指当晚，早上起床算前一天。`;
 };
-$('cfg').onsubmit=async e=>{e.preventDefault();try{await act({a:'config',start:$('cStart').value,end:$('cEnd').value});$('cfgMsg').textContent=tr('日期已保存。')}catch(x){$('cfgMsg').textContent=x.message}};
+$('cfg').onsubmit=async e=>{e.preventDefault();try{await act({a:'config',name:$('cName').value,start:$('cStart').value,end:$('cEnd').value});$('cfgMsg').textContent=tr('日期已保存。')}catch(x){$('cfgMsg').textContent=x.message}};
 
 $('copy').onclick=async()=>{
   const R=active().map(p=>({p,l:logs.get(key(p.id,night))})).filter(x=>x.l?.sleep&&!x.l.x).map(x=>({...x,c:calc(x.l)})).sort((a,b)=>a.c.s-b.c.s);
-  const t=tr`早睡比赛 ${nm(night)}（各自当地时间）`+'\n'+(R.map(({p,l,c},i)=>`${i+1}. ${p.name} `+[...(c.two?[segText(c)]:[l.sleep+tr(' 入睡'),l.wake&&l.wake+tr(' 起床')]),sg(c.pt)+tr(' 分')].filter(Boolean).join(tr('，'))+(c.dog?' '+tr('狗'):'')).join('\n')||tr('还没有人录入'))+'\n\n'+{7:tr('近 7 晚'),m:tr('本月'),all:tr('整个比赛')}[range]+' '+tr('总分')+'\n'+ranks().filter(x=>x.n).map((x,i)=>`${i+1}. ${x.p.name} ${sg(x.pt)}`+tr(' 分')).join('\n');
+  const t=(room?room.name+'\n':'')+tr`早睡比赛 ${nm(night)}（各自当地时间）`+'\n'+(R.map(({p,l,c},i)=>`${i+1}. ${p.name} `+[...(c.two?[segText(c)]:[l.sleep+tr(' 入睡'),l.wake&&l.wake+tr(' 起床')]),sg(c.pt)+tr(' 分')].filter(Boolean).join(tr('，'))+(c.dog?' '+tr('狗'):'')).join('\n')||tr('还没有人录入'))+'\n\n'+{7:tr('近 7 晚'),m:tr('本月'),all:tr('整个比赛')}[range]+' '+tr('总分')+'\n'+ranks().filter(x=>x.n).map((x,i)=>`${i+1}. ${x.p.name} ${sg(x.pt)}`+tr(' 分')).join('\n');
   try{await navigator.clipboard.writeText(t);$('copy').textContent=tr('已复制');setTimeout(()=>$('copy').textContent=tr('复制战报'),1800)}
   catch(e){$('report').value=t;$('report').hidden=false;$('report').focus();$('report').select()}
 };
 let today=curNight();
 // 登录后取自己的全部记录和别人比赛期间的记录，没登录时只取比赛期间的
 async function sync(){
-  if(!me)return api();
+  if(!acct)return api();
   try{await act({a:'me'})}catch(x){
-    if(/密码不对|重新登录/.test(x.zh)){me=null;pid='';keep()}
-    await api();if(!me)fillCfg();else throw x;
+    if(/密码不对|重新登录/.test(x.zh)){acct=me=null;pid='';keep()}
+    await api();if(!acct)fillCfg();else throw x;
   }
 }
 async function refresh(){
@@ -758,10 +904,10 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden)refresh()}
 setInterval(()=>{if(!document.hidden)refresh()},60000);
 // 点击量用 GoatCounter 统计。等登录状态确定以后再记，发起人自己打开的不算。加载失败不影响使用。
 function countVisit(){
-  if(me?.admin||top!==self)return;
+  if(me?.admin||ROOM||top!==self)return; // 朋友自建的比赛不统计，免得邀请码传到外面
   window.goatcounter={no_onload:true};
   const e=document.createElement('script');e.async=true;e.src='https://gc.zgo.at/count.js';e.dataset.goatcounter='https://earlysleep.goatcounter.com/count';
-  e.onload=()=>{try{window.goatcounter.count({path:'/',title:GCT})}catch{}};document.head.append(e);
+  e.onload=()=>{try{window.goatcounter.count({path:'/',title:GCT,...(document.referrer.startsWith(location.origin)?{referrer:location.origin}:{})})}catch{}};document.head.append(e);
 }
 drawMood();draw();refresh().then(()=>{fillCfg();countVisit()});
 }
