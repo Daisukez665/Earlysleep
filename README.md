@@ -8,6 +8,7 @@
 
 - `worker.js`：线上运行的完整程序，包含网页和数据接口，部署在 Cloudflare Workers。
 - `index.html`：网页部分的源文件，内容已包含在 `worker.js` 中。
+- `早睡比赛.apk`：安卓安装包，需要安卓 10 及以上。点开文件后，选择下载按钮即可保存。
 
 成员和作息记录保存在 Cloudflare D1 数据库中，不在本仓库内。
 
@@ -51,6 +52,16 @@
 
 网页有中文、英文、法文三种语言，可在右上角切换。首次打开时按浏览器语言选择。网址后加 `?lang=zh`、`?lang=en` 或 `?lang=fr` 可直接打开对应语言。
 
+## 自建比赛
+
+除公开比赛外，任何人都可以创建自己的比赛，设定名称和起止日期，并用邀请链接或邀请码邀请朋友。只有成员能查看比赛内容，其他人仅能看到名称、日期和人数。
+
+账号在所有比赛中通用，睡眠记录只需录入一次。成员、排名、剔除记录和发起人权限按比赛分开。开始日期最早为创建前 7 天，单个比赛最长一年。删除比赛不影响成员的账号和睡眠记录。
+
+## 安卓 App
+
+安卓 App 打开的是同一个网页。在安卓 14 及以上的手机上，可以从系统的“健康数据共享”读取睡眠记录并填入表格。读取前需本人授权，填入的时间可以手动修改，保存后才会提交。
+
 ## 点击量
 
 点击量由 GoatCounter 统计，包括设备、系统、屏幕大小和地区，不含昵称和睡眠记录。发起人登录后的访问不计入。
@@ -67,6 +78,7 @@ Website: https://earlysleep.cc.cd
 
 - `worker.js`: the full program running online, with both the page and the data API. Deployed on Cloudflare Workers.
 - `index.html`: the source of the page. Its content is already included in `worker.js`.
+- `早睡比赛.apk`: the Android app, for Android 10 or later. Open the file and use the download button to save it.
 
 Members and sleep records are stored in a Cloudflare D1 database, not in this repository.
 
@@ -110,6 +122,16 @@ After signing in, you can see all of your own records. Other people's records ar
 
 The page comes in Chinese, English and French. Switch at the top right. On the first visit it follows the browser language. Add `?lang=zh`, `?lang=en` or `?lang=fr` to the address to open a given language directly.
 
+## Private contests
+
+Besides the public contest, anyone can create their own. Set a name and dates, then invite friends with a link or a code. Only members can see what is inside. Others see only the name, the dates and the number of members.
+
+One account works in every contest, and sleep is logged only once. Members, rankings, excluded nights and organizer rights are separate for each contest. A contest can start at most 7 days before it was created and last up to one year. Deleting a contest does not affect accounts or sleep records.
+
+## Android app
+
+The Android app opens the same page. On Android 14 or later, it can read sleep data from Health Connect and fill in the form. The user must grant permission first. The times can be changed by hand and are submitted only after saving.
+
 ## Visit counts
 
 Visits are counted with GoatCounter, including device, system, screen size and region. Nicknames and sleep records are not sent. Visits by the signed-in organizer are not counted.
@@ -126,6 +148,7 @@ Site : https://earlysleep.cc.cd
 
 - `worker.js` : le programme complet en ligne, avec la page et l’API de données. Il est déployé sur Cloudflare Workers.
 - `index.html` : la source de la page. Son contenu est déjà inclus dans `worker.js`.
+- `早睡比赛.apk` : l’application Android, pour Android 10 ou plus récent. Ouvrez le fichier, puis utilisez le bouton de téléchargement.
 
 Les membres et les données de sommeil sont conservés dans une base de données Cloudflare D1, et non dans ce dépôt.
 
@@ -168,6 +191,16 @@ Une fois connecté, vous voyez toutes vos propres données. Celles des autres ne
 ## Langues
 
 La page existe en chinois, en anglais et en français. Le choix se fait en haut à droite. À la première visite, elle suit la langue du navigateur. Ajoutez `?lang=zh`, `?lang=en` ou `?lang=fr` à l’adresse pour ouvrir directement une langue.
+
+## Défis privés
+
+En plus du défi public, chacun peut créer le sien. Choisissez un nom et des dates, puis invitez des amis avec un lien ou un code. Seuls les membres voient le contenu. Les autres voient seulement le nom, les dates et le nombre de membres.
+
+Un même compte sert dans tous les défis, et le sommeil n’est noté qu’une fois. Les membres, le classement, les nuits exclues et les droits d’organisation sont propres à chaque défi. Un défi peut commencer au plus 7 jours avant sa création et durer jusqu’à un an. Supprimer un défi ne change ni les comptes ni les notes de sommeil.
+
+## Application Android
+
+L’application Android ouvre la même page. Sous Android 14 ou plus récent, elle peut lire les données de sommeil de Health Connect et remplir le formulaire. L’utilisateur doit d’abord donner son autorisation. Les heures peuvent être modifiées à la main et ne sont envoyées qu’après l’enregistrement.
 
 ## Nombre de visites
 
